@@ -74,4 +74,20 @@ fs.writeFileSync(path.join(DIST_DIR, 'sitemap-index.xml'), sitemapIndexXml, 'utf
 fs.writeFileSync(path.resolve('public/sitemap.xml'), sitemapXml, 'utf-8');
 fs.writeFileSync(path.resolve('public/sitemap-index.xml'), sitemapIndexXml, 'utf-8');
 
+// Generate 301 Permanent Redirects for Cloudflare Pages (trailing-slash -> canonical slash-less)
+let redirectsTxt = `# Canonical 301 Permanent Redirects for Cloudflare Pages\n`;
+redirectsTxt += `# Ensure Googlebot permanently resolves trailing-slash hits to canonical slash-less URLs\n`;
+redirectsTxt += `/sitemap.XML /sitemap.xml 301\n`;
+redirectsTxt += `/sitemap_index.xml /sitemap-index.xml 301\n\n`;
+
+for (const r of uniqueRoutes) {
+  if (r !== '/') {
+    redirectsTxt += `${r}/ ${r} 301\n`;
+  }
+}
+
+fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirectsTxt, 'utf-8');
+fs.writeFileSync(path.resolve('public/_redirects'), redirectsTxt, 'utf-8');
+
 console.log(`✅ Successfully generated sitemap.xml (${uniqueRoutes.length} URLs) and valid sitemap-index.xml!`);
+console.log(`✅ Successfully generated _redirects with ${uniqueRoutes.length - 1} permanent 301 rules!`);
