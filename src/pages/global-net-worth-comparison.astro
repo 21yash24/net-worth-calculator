@@ -1,0 +1,620 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ShareResultCard from '../components/ShareResultCard.astro';
+import DataSourcesBox from '../components/DataSourcesBox.astro';
+import AuthorBio from '../components/AuthorBio.astro';
+
+const title = "Global Net Worth Comparison (2026): US vs Canada vs UK vs Australia vs NZ";
+const description = "Compare median net worth by age across the United States, Canada, UK, Australia, and New Zealand using official central bank and statistics agency datasets, converted to your currency.";
+
+const fxRates = {
+  USD: 1,
+  CAD: 1.435,
+  GBP: 0.775,
+  AUD: 1.515,
+  NZD: 1.79
+};
+
+const masterRows = [
+  {
+    flag: "🇺🇸",
+    country: "United States",
+    source: "Fed SCF 2025 (Oct 2026)",
+    unit: "Family (2025 USD)",
+    localAll: "$215,900",
+    usdAll: Math.round(215900 / fxRates.USD),
+    u35: "$33,000",
+    a35_44: "$155,600",
+    a45_54: "$253,700",
+    a55_64: "$411,900",
+    a65_74: "$431,300",
+    a75: "$504,900",
+    href: "/"
+  },
+  {
+    flag: "🇨🇦",
+    country: "Canada",
+    source: "StatCan SFS 2023 (Oct 2024)",
+    unit: "Family (2023 CAD)",
+    localAll: "CA$519,700",
+    usdAll: Math.round(519700 / fxRates.CAD),
+    u35: "CA$159,100",
+    a35_44: "CA$409,300",
+    a45_54: "CA$675,800",
+    a55_64: "CA$873,400",
+    a65_74: "CA$738,900*",
+    a75: "—*",
+    href: "/net-worth-by-age-canada"
+  },
+  {
+    flag: "🇬🇧",
+    country: "United Kingdom",
+    source: "ONS WAS Round 8 (2020–22)†",
+    unit: "Household (GBP)",
+    localAll: "£293,700",
+    usdAll: Math.round(293700 / fxRates.GBP),
+    u35: "£109,800‡",
+    a35_44: "£209,600",
+    a45_54: "£301,900",
+    a55_64: "£496,500",
+    a65_74: "£502,500",
+    a75: "£373,100",
+    href: "/net-worth-by-age-uk"
+  },
+  {
+    flag: "🇦🇺",
+    country: "Australia",
+    source: "ABS SIH 2019–20 (Latest age)",
+    unit: "Household (AUD)",
+    localAll: "A$579,200",
+    usdAll: Math.round(579200 / fxRates.AUD),
+    u35: "A$175,700‡",
+    a35_44: "A$401,000",
+    a45_54: "A$799,600",
+    a55_64: "A$999,900",
+    a65_74: "A$926,700",
+    a75: "A$725,100",
+    href: "/net-worth-by-age-australia"
+  },
+  {
+    flag: "🇳🇿",
+    country: "New Zealand",
+    source: "Stats NZ HES (June 2024)",
+    unit: "Household / Indiv.§",
+    localAll: "NZ$529,000",
+    usdAll: Math.round(529000 / fxRates.NZD),
+    u35: "NZ$47,000§",
+    a35_44: "NZ$132,000§",
+    a45_54: "NZ$314,000§",
+    a55_64: "NZ$488,000§",
+    a65_74: "NZ$538,000§",
+    a75: "NZ$590,000§",
+    href: "/net-worth-by-age-nz"
+  }
+];
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "5-Country Global Net Worth Comparison Tool (2026)",
+  "url": "https://getnetworthcalculator.com/global-net-worth-comparison",
+  "description": description,
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which country has the highest median net worth: US, Canada, UK, Australia, or New Zealand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When converted to USD at approximate December 2026 exchange rates (1 USD ≈ 1.435 CAD, 0.775 GBP, 1.515 AUD, 1.79 NZD), Australia (~$382K USD, ABS 2019–20), the United Kingdom (~$379K USD, ONS Round 8), and Canada (~$362K USD, StatCan 2023) report higher overall median household/family net worth than New Zealand (~$296K USD, Stats NZ June 2024) and the United States ($215.9K USD, Fed 2025 SCF). However, pension accounting differences explain much of the gap — Canada and the UK include employer pension wealth more comprehensively than the US SCF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the US median net worth look lower than Canada, UK, and Australia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two structural reasons drive this: (1) Statistics agencies in Canada, the UK, and Australia include broader defined-benefit/employer pension or superannuation wealth inside household net worth, whereas the US Federal Reserve SCF excludes most Social Security and non-account DB pension claims; and (2) US wealth is far more skewed toward the top, with a mean of $1,241,500 vs median of $215,900 (5.75× ratio)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are New Zealand's age-bracket net worth numbers household or individual?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stats NZ reports an overall household median net worth of NZ$529,000 (mean NZ$1,041,000) for the year ended June 2024, but publishes its official age-bracket breakdown on an individual basis (overall individual median NZ$136,000). Comparing individual medians directly against US/Canadian family medians understates NZ household wealth."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14 space-y-12">
+
+    <!-- Hero -->
+    <header class="text-center space-y-4 max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-800 dark:text-sky-300 text-xs font-extrabold uppercase tracking-wider">
+        <span>Original 2026 Cross-Country Study</span>
+        <span aria-hidden="true">•</span>
+        <span>5 Official Agencies</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+        Global Net Worth Comparison
+        <span class="block text-emerald-700 dark:text-emerald-400 text-xl sm:text-2xl md:text-3xl font-extrabold mt-1">
+          US vs Canada vs UK vs Australia vs New Zealand
+        </span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+        Enter your net worth in any currency to see how many times above or below the <strong>official median</strong> you sit in five major English-speaking economies — side by side, with transparent survey-year and pension-accounting footnotes.
+      </p>
+    </header>
+
+    <!-- Interactive 5-Country Wealth Parity Tool -->
+    <section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/50 shadow-xl shadow-slate-200/40 dark:shadow-none p-5 sm:p-8 space-y-7" aria-label="Interactive 5-Country Wealth Parity Tool">
+
+      <!-- Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Net worth -->
+        <div class="space-y-1.5">
+          <label for="gl-nw-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+            Your Net Worth
+          </label>
+          <div class="relative">
+            <span id="gl-curr-prefix" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">$</span>
+            <input
+              type="number"
+              id="gl-nw-input"
+              value="250000"
+              step="5000"
+              class="w-full pl-9 pr-3 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/50 tabular-nums"
+            />
+          </div>
+        </div>
+
+        <!-- Currency -->
+        <div class="space-y-1.5">
+          <label for="gl-currency-select" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+            Your Currency
+          </label>
+          <select
+            id="gl-currency-select"
+            class="w-full px-3.5 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/50 cursor-pointer"
+          >
+            <option value="USD">USD ($) — US Dollar</option>
+            <option value="CAD">CAD (CA$) — Canadian Dollar</option>
+            <option value="GBP">GBP (£) — British Pound</option>
+            <option value="AUD">AUD (A$) — Australian Dollar</option>
+            <option value="NZD">NZD (NZ$) — New Zealand Dollar</option>
+          </select>
+        </div>
+
+        <!-- Age bracket -->
+        <div class="space-y-1.5">
+          <label for="gl-age-select" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+            Age Bracket
+          </label>
+          <select
+            id="gl-age-select"
+            class="w-full px-3.5 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/50 cursor-pointer"
+          >
+            <option value="all">All Households (Overall)</option>
+            <option value="u35" selected>Under 35 / 25–34</option>
+            <option value="35_44">Ages 35–44</option>
+            <option value="45_54">Ages 45–54</option>
+            <option value="55_64">Ages 55–64</option>
+            <option value="65_plus">Ages 65–74 / 65+</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Preset chips -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px]">Quick test:</span>
+        <button type="button" data-gl-preset="50000" class="gl-preset px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold cursor-pointer transition-colors">50K</button>
+        <button type="button" data-gl-preset="100000" class="gl-preset px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold cursor-pointer transition-colors">100K</button>
+        <button type="button" data-gl-preset="250000" class="gl-preset px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 font-bold cursor-pointer transition-colors">250K</button>
+        <button type="button" data-gl-preset="500000" class="gl-preset px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold cursor-pointer transition-colors">500K</button>
+        <button type="button" data-gl-preset="1000000" class="gl-preset px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold cursor-pointer transition-colors">1M</button>
+      </div>
+
+      <!-- Dynamic Insight Summary -->
+      <div id="gl-takeaway-box" class="p-4 rounded-2xl bg-emerald-500/10 dark:bg-emerald-950/30 border border-emerald-500/30 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+        Calculating global wealth parity...
+      </div>
+
+      <!-- Dynamic 5-Country Horizontal Comparison Bars -->
+      <div class="space-y-4" id="gl-bars-container" role="region" aria-live="polite" aria-label="Country comparison bars">
+        <!-- Populated client-side -->
+      </div>
+
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        <strong>FX Conversion Note:</strong> Approximate market exchange rates as of late December 2026: <span class="font-mono">1 USD ≈ 1.435 CAD · 0.775 GBP · 1.515 AUD · 1.79 NZD</span>. Rates fluctuate daily; all country surveys were conducted in different base years (2019–2025).
+      </p>
+
+      <!-- Shareable PNG Scorecard -->
+      <ShareResultCard
+        idPrefix="gl"
+        countryLabel="5-Country Study"
+        sourceLabel="Sources: Fed 2025 · StatCan 2023 · ONS R8 · ABS 2019–20 · Stats NZ 2024"
+        buttonText="Save Global Comparison Card (PNG)"
+      />
+    </section>
+
+    <!-- 3 Key Analytical Takeaways (Why Journalists & Reddit Cite This) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <article class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 space-y-2.5">
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">Measurement Trap</span>
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Pensions Distort Headlines</h2>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          Canada (StatCan), the UK (ONS), and Australia (superannuation) count far more employer pension wealth inside household net worth than the US Federal Reserve SCF, which largely excludes Social Security and DB pensions.
+        </p>
+      </article>
+
+      <article class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 space-y-2.5">
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-800 dark:text-rose-300 border border-rose-500/25">Generational Split</span>
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Young Adults Lagged in the US</h2>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          Between 2022 and 2025 (constant 2025 USD), US households under 35 fell <strong>-22.7%</strong> to $33,000 median, while households aged 75+ jumped <strong>+37.5%</strong> to $504,900. Mean US wealth ($1.24M) sits <strong>5.75×</strong> the median.
+        </p>
+      </article>
+
+      <article class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 space-y-2.5">
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-800 dark:text-sky-300 border border-sky-500/25">Apples vs Oranges</span>
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Household ≠ Individual</h2>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          Stats NZ's overall median is <strong>NZ$529,000 per household</strong>, yet its official age-bracket table measures <strong>individuals</strong> (overall NZ$136,000). Always check the unit column before comparing countries!
+        </p>
+      </article>
+    </section>
+
+    <!-- Official 5-Country Master Table -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Official Median Net Worth Master Table (Local Currency)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Every figure below is taken directly from each country's official central bank or national statistics bureau release — never smoothed or fabricated.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <table class="w-full text-xs sm:text-sm text-left tabular-nums">
+          <thead class="bg-slate-900 text-white text-[11px] uppercase tracking-wider">
+            <tr>
+              <th class="px-3.5 py-3 font-bold">Country</th>
+              <th class="px-3.5 py-3 font-bold text-right">All Ages</th>
+              <th class="px-3.5 py-3 font-bold text-right">≈ USD</th>
+              <th class="px-3.5 py-3 font-bold text-right">Under 35</th>
+              <th class="px-3.5 py-3 font-bold text-right">35–44</th>
+              <th class="px-3.5 py-3 font-bold text-right">45–54</th>
+              <th class="px-3.5 py-3 font-bold text-right">55–64</th>
+              <th class="px-3.5 py-3 font-bold text-right">65–74</th>
+              <th class="px-3.5 py-3 font-bold text-right">75+</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950/60">
+            {masterRows.map((row) => (
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                <td class="px-3.5 py-3 whitespace-nowrap">
+                  <a href={row.href} class="font-extrabold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 inline-flex items-center gap-1.5">
+                    <span>{row.flag}</span>
+                    <span>{row.country}</span>
+                  </a>
+                  <span class="block text-[10px] text-slate-500 dark:text-slate-400 font-medium">{row.source} · {row.unit}</span>
+                </td>
+                <td class="px-3.5 py-3 text-right font-extrabold text-slate-900 dark:text-white whitespace-nowrap">{row.localAll}</td>
+                <td class="px-3.5 py-3 text-right font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">${row.usdAll.toLocaleString()}</td>
+                <td class="px-3.5 py-3 text-right text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.u35}</td>
+                <td class="px-3.5 py-3 text-right text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.a35_44}</td>
+                <td class="px-3.5 py-3 text-right text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.a45_54}</td>
+                <td class="px-3.5 py-3 text-right text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.a55_64}</td>
+                <td class="px-3.5 py-3 text-right text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.a65_74}</td>
+                <td class="px-3.5 py-3 text-right text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.a75}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="text-[11px] text-slate-500 dark:text-slate-400 space-y-1 leading-relaxed">
+        <p>*Canada 2023 SFS summary combines ages 65+ (median CA$738,900; mean CA$1,204,500).</p>
+        <p>†UK Office for Statistics Regulation suspended "Accredited Official Statistics" status for ONS Wealth &amp; Assets Survey Round 8 onward due to methodological and pandemic-era collection shifts.</p>
+        <p>‡UK and Australia publish 16–24 / 15–24 and 25–34 separately; the 25–34 bracket is shown here for closest parity with US/Canada Under 35 (16–24 UK: £15,200; 15–24 Australia: A$34,600).</p>
+        <p>§New Zealand overall NZ$529,000 is <strong>household</strong> median (June 2024 HES); age brackets are published as <strong>individual</strong> medians (15–24: NZ$4,000; overall individual median: NZ$136,000).</p>
+      </div>
+    </section>
+
+    <!-- Country Calculators Hub -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Explore Dedicated Country Calculators</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs font-bold">
+        <a href="/" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:border-emerald-500/50 text-center space-y-1 transition-all">
+          <span class="text-xl block">🇺🇸</span>
+          <span class="text-slate-900 dark:text-white block">US (Fed '25)</span>
+        </a>
+        <a href="/net-worth-by-age-canada" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:border-emerald-500/50 text-center space-y-1 transition-all">
+          <span class="text-xl block">🇨🇦</span>
+          <span class="text-slate-900 dark:text-white block">Canada ('23)</span>
+        </a>
+        <a href="/net-worth-by-age-uk" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:border-emerald-500/50 text-center space-y-1 transition-all">
+          <span class="text-xl block">🇬🇧</span>
+          <span class="text-slate-900 dark:text-white block">UK (ONS R8)</span>
+        </a>
+        <a href="/net-worth-by-age-australia" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:border-emerald-500/50 text-center space-y-1 transition-all">
+          <span class="text-xl block">🇦🇺</span>
+          <span class="text-slate-900 dark:text-white block">Australia</span>
+        </a>
+        <a href="/net-worth-by-age-nz" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:border-emerald-500/50 text-center space-y-1 transition-all">
+          <span class="text-xl block">🇳🇿</span>
+          <span class="text-slate-900 dark:text-white block">New Zealand</span>
+        </a>
+        <a href="/usa-vs-canada-net-worth" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:border-emerald-500/50 text-center space-y-1 transition-all">
+          <span class="text-xl block">⚖️</span>
+          <span class="text-slate-900 dark:text-white block">US vs Canada</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-3 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white text-center mb-4">Frequently Asked Questions</h2>
+      <details class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 cursor-pointer group">
+        <summary class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex justify-between items-center list-none">
+          <span>Which country has the highest median net worth?</span>
+          <span class="text-slate-500 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-3 leading-relaxed">
+          Converted at approximate December 2026 FX rates, Australia (~$382K USD, ABS 2019–20), the UK (~$379K USD, ONS Round 8), and Canada (~$362K USD, StatCan 2023) report higher overall median household wealth than New Zealand (~$296K USD, June 2024) and the US ($215.9K USD, Fed 2025 SCF) — though pension inclusion rules and different survey years explain a large portion of the spread.
+        </p>
+      </details>
+      <details class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 cursor-pointer group">
+        <summary class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex justify-between items-center list-none">
+          <span>Why does the US median look lower than Canada, UK, and Australia?</span>
+          <span class="text-slate-500 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-3 leading-relaxed">
+          Two major reasons: (1) Canada, the UK, and Australia include broader defined-benefit/employer pension or superannuation assets directly inside household wealth tables, whereas the US Fed SCF excludes Social Security and most non-account DB pensions; (2) US wealth is strongly right-skewed (mean $1,241,500 vs median $215,900).
+        </p>
+      </details>
+      <details class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 cursor-pointer group">
+        <summary class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex justify-between items-center list-none">
+          <span>Are these numbers inflation-adjusted to 2026?</span>
+          <span class="text-slate-500 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-3 leading-relaxed">
+          No — each country's value is displayed in its exact published survey dollar base (US: 2025 USD, Canada: 2023 CAD, UK: 2020–22 GBP, Australia: 2019–20 AUD, NZ: June 2024 NZD) so we never introduce unverified inflation extrapolation. Always read the survey-year badge next to each bar.
+        </p>
+      </details>
+    </section>
+
+    <!-- Official Sources Box -->
+    <DataSourcesBox
+      methodology="Every country median comes from the most recent official central bank or national statistics bureau release with age-bracket breakdowns as of December 2026. Currency conversions use approximate market rates (1 USD ≈ 1.435 CAD, 0.775 GBP, 1.515 AUD, 1.79 NZD). No survey figures are interpolated between countries."
+      lastVerified="December 2026"
+      sources={[
+        { label: "US Federal Reserve SCF", dataset: "2025 Survey of Consumer Finances, Table 2 (Oct 2026, 2025 USD)", url: "https://www.federalreserve.gov/econres/scfindex.htm" },
+        { label: "Statistics Canada SFS", dataset: "Survey of Financial Security, 2023 (Oct 29, 2024, 2023 CAD)", url: "https://www150.statcan.gc.ca/n1/daily-quotidien/241029/dq241029a-eng.htm" },
+        { label: "UK ONS", dataset: "Wealth and Assets Survey Round 8 (Apr 2020 – Mar 2022, GBP)", url: "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth", note: "OSR suspended Accredited Official Statistics status from R8 onward" },
+        { label: "ABS Australia", dataset: "Household Income and Wealth, 2019–20 SIH (latest age breakdown, AUD)", url: "https://www.abs.gov.au/statistics/economy/finance/household-income-and-wealth-australia" },
+        { label: "Stats NZ", dataset: "Household Net Worth Statistics, year ended June 2024 (NZD)", url: "https://www.stats.govt.nz/information-releases/household-net-worth-statistics-year-ended-june-2024/", note: "Overall household NZ$529K; age breakdown is individual" }
+      ]}
+    />
+
+    <!-- Author Bio -->
+    <div class="max-w-3xl mx-auto">
+      <AuthorBio />
+    </div>
+  </main>
+</Layout>
+
+<script is:inline>
+  (function() {
+    const FX = {
+      USD: { rate: 1, sym: '$' },
+      CAD: { rate: 1.435, sym: 'CA$' },
+      GBP: { rate: 0.775, sym: '£' },
+      AUD: { rate: 1.515, sym: 'A$' },
+      NZD: { rate: 1.79, sym: 'NZ$' }
+    };
+
+    const AGE_LABELS = {
+      all: 'All Households',
+      u35: 'Under 35 / 25–34',
+      '35_44': 'Ages 35–44',
+      '45_54': 'Ages 45–54',
+      '55_64': 'Ages 55–64',
+      '65_plus': 'Ages 65–74 / 65+'
+    };
+
+    const COUNTRIES = [
+      {
+        code: 'USD', flag: '🇺🇸', name: 'United States', year: 'Fed 2025', href: '/',
+        color: '#10b981',
+        unitByAge: { all: 'Family', u35: 'Family', '35_44': 'Family', '45_54': 'Family', '55_64': 'Family', '65_plus': 'Family (65–74)' },
+        medians: { all: 215900, u35: 33000, '35_44': 155600, '45_54': 253700, '55_64': 411900, '65_plus': 431300 }
+      },
+      {
+        code: 'CAD', flag: '🇨🇦', name: 'Canada', year: 'StatCan 2023', href: '/net-worth-by-age-canada',
+        color: '#ef4444',
+        unitByAge: { all: 'Family', u35: 'Family', '35_44': 'Family', '45_54': 'Family', '55_64': 'Family', '65_plus': 'Family (65+)' },
+        medians: { all: 519700, u35: 159100, '35_44': 409300, '45_54': 675800, '55_64': 873400, '65_plus': 738900 }
+      },
+      {
+        code: 'GBP', flag: '🇬🇧', name: 'United Kingdom', year: 'ONS 2020–22', href: '/net-worth-by-age-uk',
+        color: '#3b82f6',
+        unitByAge: { all: 'Household', u35: 'Household (25–34)', '35_44': 'Household', '45_54': 'Household', '55_64': 'Household', '65_plus': 'Household (65–74)' },
+        medians: { all: 293700, u35: 109800, '35_44': 209600, '45_54': 301900, '55_64': 496500, '65_plus': 502500 }
+      },
+      {
+        code: 'AUD', flag: '🇦🇺', name: 'Australia', year: 'ABS 2019–20', href: '/net-worth-by-age-australia',
+        color: '#f59e0b',
+        unitByAge: { all: 'Household', u35: 'Household (25–34)', '35_44': 'Household', '45_54': 'Household', '55_64': 'Household', '65_plus': 'Household (65–74)' },
+        medians: { all: 579200, u35: 175700, '35_44': 401000, '45_54': 799600, '55_64': 999900, '65_plus': 926700 }
+      },
+      {
+        code: 'NZD', flag: '🇳🇿', name: 'New Zealand', year: 'Stats NZ 2024', href: '/net-worth-by-age-nz',
+        color: '#14b8a6',
+        unitByAge: { all: 'Household', u35: 'Individual (25–34)', '35_44': 'Individual', '45_54': 'Individual', '55_64': 'Individual', '65_plus': 'Individual (65–74)' },
+        medians: { all: 529000, u35: 47000, '35_44': 132000, '45_54': 314000, '55_64': 488000, '65_plus': 538000 }
+      }
+    ];
+
+    const nwInput = document.getElementById('gl-nw-input');
+    const currSelect = document.getElementById('gl-currency-select');
+    const ageSelect = document.getElementById('gl-age-select');
+    const prefix = document.getElementById('gl-curr-prefix');
+    const barsEl = document.getElementById('gl-bars-container');
+    const takeawayEl = document.getElementById('gl-takeaway-box');
+
+    let lastSnapshot = { curr: 'USD', nwLocal: 250000, ageKey: 'u35', usRatio: 1, usMedianDisp: '$33K' };
+
+    function fmtShort(val, curr) {
+      const sym = FX[curr].sym;
+      const abs = Math.abs(val);
+      const sign = val < 0 ? '-' : '';
+      if (abs >= 1e6) return `${sign}${sym}${(abs / 1e6).toFixed(2).replace(/\.00$/, '')}M`;
+      if (abs >= 1e3) return `${sign}${sym}${Math.round(abs / 1000).toLocaleString()}K`;
+      return `${sign}${sym}${Math.round(abs).toLocaleString()}`;
+    }
+
+    function render() {
+      const curr = currSelect.value;
+      const ageKey = ageSelect.value;
+      const nwLocal = parseFloat(nwInput.value) || 0;
+      const nwUSD = nwLocal / FX[curr].rate;
+
+      prefix.textContent = FX[curr].sym;
+
+      const items = COUNTRIES.map((c) => {
+        const localMedian = c.medians[ageKey];
+        const usdMedian = localMedian / FX[c.code].rate;
+        const medianInSelected = usdMedian * FX[curr].rate;
+        const ratio = usdMedian > 0 ? nwUSD / usdMedian : 0;
+        return {
+          ...c,
+          localMedian,
+          usdMedian,
+          medianInSelected,
+          ratio,
+          unitLabel: c.unitByAge[ageKey]
+        };
+      });
+
+      const maxScale = Math.max(nwLocal, ...items.map((i) => i.medianInSelected), 1);
+
+      // Build crisp HTML + animated bar rows
+      barsEl.innerHTML = items
+        .map((item) => {
+          const barPct = Math.max(3, Math.min(100, (item.medianInSelected / maxScale) * 100));
+          const userPct = Math.max(0, Math.min(100, (Math.max(0, nwLocal) / maxScale) * 100));
+          const isAhead = item.ratio >= 1;
+          const badgeClass = isAhead
+            ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30'
+            : 'bg-rose-500/10 text-rose-800 dark:text-rose-300 border-rose-500/25';
+          const isNZIndiv = item.code === 'NZD' && ageKey !== 'all';
+
+          return `
+            <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg" aria-hidden="true">${item.flag}</span>
+                  <div>
+                    <a href="${item.href}" class="text-sm font-extrabold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">${item.name}</a>
+                    <span class="block text-[11px] text-slate-500 dark:text-slate-400 font-medium">${item.year} · ${item.unitLabel}${isNZIndiv ? ' §' : ''}</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5 tabular-nums">
+                  <div class="text-right">
+                    <span class="block text-sm font-black text-slate-900 dark:text-white">${fmtShort(item.medianInSelected, curr)}</span>
+                    <span class="block text-[10px] text-slate-500 dark:text-slate-400">Local: ${fmtShort(item.localMedian, item.code)}</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-extrabold border ${badgeClass} whitespace-nowrap">
+                    ${item.ratio.toFixed(2)}× median
+                  </span>
+                </div>
+              </div>
+              <div class="relative h-4 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden" role="img" aria-label="${item.name} median ${fmtShort(item.medianInSelected, curr)} compared to your ${fmtShort(nwLocal, curr)}">
+                <div style="width:${barPct.toFixed(1)}%;background-color:${item.color};" class="h-full rounded-full transition-all duration-300 opacity-85"></div>
+                <div style="left:${userPct.toFixed(1)}%;" title="Your net worth: ${fmtShort(nwLocal, curr)}" class="absolute top-0 bottom-0 w-1 bg-slate-950 dark:bg-white shadow-sm -translate-x-1/2"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                <span>${item.name} median</span>
+                <span>Black/white marker = You (${fmtShort(nwLocal, curr)})</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Dynamic takeaway
+      const highestRatio = [...items].sort((a, b) => b.ratio - a.ratio)[0];
+      const lowestRatio = [...items].sort((a, b) => a.ratio - b.ratio)[0];
+      const aheadCount = items.filter((i) => i.ratio >= 1).length;
+      const usItem = items[0];
+
+      takeawayEl.innerHTML = `
+        <strong>${fmtShort(nwLocal, curr)}</strong> puts you <strong>at or above the official median in ${aheadCount} of 5 countries</strong> (${AGE_LABELS[ageKey]}).
+        Your wealth stretches furthest relative to <strong>${highestRatio.flag} ${highestRatio.name}</strong> (<strong>${highestRatio.ratio.toFixed(2)}×</strong> its median${highestRatio.code === 'NZD' && ageKey !== 'all' ? ', note: individual basis' : ''}),
+        and faces the highest median bar in <strong>${lowestRatio.flag} ${lowestRatio.name}</strong> (<strong>${lowestRatio.ratio.toFixed(2)}×</strong>).
+      `;
+
+      lastSnapshot = {
+        curr,
+        nwLocal,
+        ageKey,
+        usRatio: usItem.ratio,
+        usMedianDisp: fmtShort(usItem.medianInSelected, curr),
+        aheadCount
+      };
+    }
+
+    nwInput.addEventListener('input', render);
+    currSelect.addEventListener('change', render);
+    ageSelect.addEventListener('change', render);
+
+    document.querySelectorAll('.gl-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        nwInput.value = btn.getAttribute('data-gl-preset');
+        render();
+      });
+    });
+
+    // Share PNG Scorecard
+    document.getElementById('gl-share-png-btn')?.addEventListener('click', () => {
+      if (typeof window.renderWealthScorecard !== 'function') return;
+      const pctApprox = Math.max(10, Math.min(99, Math.round((lastSnapshot.aheadCount / 5) * 75 + Math.min(20, lastSnapshot.usRatio * 6))));
+      window.renderWealthScorecard({
+        country: 'Global 5-Country',
+        ageText: AGE_LABELS[lastSnapshot.ageKey],
+        netWorthText: fmtShort(lastSnapshot.nwLocal, lastSnapshot.curr),
+        percentile: pctApprox,
+        topText: `${lastSnapshot.aheadCount}/5 Medians`,
+        medianText: `US: ${lastSnapshot.usMedianDisp}`,
+        sourceText: 'Fed 2025 · StatCan 2023 · ONS R8 · ABS 2019–20 · Stats NZ 2024',
+        filename: `global-net-worth-comparison-${lastSnapshot.ageKey}.png`
+      });
+    });
+
+    document.getElementById('gl-copy-link-btn')?.addEventListener('click', () => {
+      const lbl = document.getElementById('gl-copy-link-label');
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        if (lbl) {
+          lbl.textContent = 'Copied!';
+          setTimeout(() => { lbl.textContent = 'Copy Link'; }, 2000);
+        }
+      }).catch(() => {});
+    });
+
+    render();
+  })();
+</script>

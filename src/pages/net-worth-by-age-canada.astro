@@ -1,9 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import WealthBooks from '../components/WealthBooks.astro';
+import ShareResultCard from '../components/ShareResultCard.astro';
+import DataSourcesBox from '../components/DataSourcesBox.astro';
 
 const title = "Net Worth by Age in Canada (2026): StatCan Wealth Percentiles [C$]";
-const description = "What is the average Canadian net worth by age? Explore official Statistics Canada (StatCan) median, top 10%, and top 1% wealth benchmarks in CAD.";
+const description = "What is the average Canadian net worth by age? Explore official Statistics Canada (StatCan) 2023 SFS median, mean, 2019 vs 2023 shift, and derived percentile benchmarks in CAD.";
 
 const caSchema = {
   "@context": "https://schema.org",
@@ -25,7 +27,7 @@ const faqSchema = {
       "name": "What is the average net worth by age in Canada?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "According to Statistics Canada SFS 2019: Under 35: median $48,800; 35-44: $234,400; 45-54: $521,100; 55-64: $690,000; 65-74: $543,200. These are median figures — the typical Canadian household, not distorted by the ultra-wealthy."
+        "text": "According to Statistics Canada's 2023 Survey of Financial Security (released October 29, 2024, in 2023 CAD), median family net worth is: Under 35: CA$159,100 (mean CA$459,800); 35–44: CA$409,300 (mean CA$753,500); 45–54: CA$675,800 (mean CA$1,150,800); 55–64: CA$873,400 (mean CA$1,347,300); and 65+: CA$738,900 (mean CA$1,204,500). Overall Canadian median family net worth is CA$519,700."
       }
     },
     {
@@ -33,7 +35,7 @@ const faqSchema = {
       "name": "What is a good net worth at 40 in Canada?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In Canada, a net worth of $234,400 at age 35-44 puts you at the median (50th percentile). To be in the top 25%, you would need approximately $620,000. The top 10% threshold for this age group is around $1.2 million CAD."
+        "text": "In Canada's 35–44 age bracket, a net worth of CA$409,300 puts you at the official 2023 Statistics Canada median (50th percentile). Mean net worth is CA$753,500 due to higher-wealth households. As a derived reference estimate, ~CA$950,000+ approaches the top 25% and ~CA$1.7M+ approaches the top 10%."
       }
     },
     {
@@ -41,7 +43,15 @@ const faqSchema = {
       "name": "Does Canadian net worth include home equity and pension?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The Statistics Canada Survey of Financial Security includes all household assets: home equity, financial assets (stocks, bonds, savings), registered retirement accounts (RRSP, TFSA, RRIF), CPP pension entitlements, and other real estate — minus all liabilities."
+        "text": "Yes. The Statistics Canada Survey of Financial Security includes primary residence equity, financial assets (stocks, bonds, savings), registered retirement accounts (RRSP, TFSA, RRIF), employer pension plan values, and other real estate minus all liabilities. It excludes government CPP/OAS entitlements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much did Canadian net worth change between 2019 and 2023?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Median Canadian family net worth rose from CA$329,900 in the 2019 SFS to CA$519,700 in the 2023 SFS (+57.5% nominal). The largest surge occurred among younger households under 35, whose median rose from CA$48,800 to CA$159,100, driven heavily by real estate equity, financial asset gains, and rising employer pension values among owners."
       }
     }
   ]
@@ -58,26 +68,54 @@ const faqSchema = {
     <header class="text-center space-y-4">
       <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 text-xs font-bold text-red-700 dark:text-red-400 uppercase tracking-widest">
         <span>🍁</span>
-        <span>Based on Statistics Canada SFS Dataset</span>
+        <span>Official Statistics Canada 2023 SFS (Released Oct 2024)</span>
       </div>
       <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
         Net Worth by Age in Canada
         <span class="block text-emerald-600 dark:text-emerald-400 text-xl md:text-2xl mt-1 font-bold">Wealth Percentile Calculator (CAD)</span>
       </h1>
       <p class="text-slate-700 dark:text-slate-400 text-base max-w-xl mx-auto leading-relaxed">
-        Enter your age and net worth in Canadian dollars to see exactly where you stand compared to other Canadian households — using real Statistics Canada data.
+        Enter your age and net worth in Canadian dollars to see how you compare to Canadian economic families — updated with the latest <strong>2023 Statistics Canada SFS</strong> release.
       </p>
     </header>
 
     <!-- Google AI Overview Callout Box -->
     <div class="p-6 rounded-3xl bg-red-500/10 dark:bg-red-950/30 border border-red-500/30 space-y-3">
-      <div class="flex items-center gap-2 text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
-        <span>⚡</span> <span>Quick Answer: Median Net Worth in Canada by Age (2026)</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-red-700 dark:text-red-400 uppercase tracking-wider">
+        <span>⚡ Quick Answer: Median Net Worth in Canada (2023 SFS)</span>
+        <span class="font-mono text-[11px] text-slate-600 dark:text-slate-400">Overall Median: CA$519,700</span>
       </div>
       <h2 class="text-lg font-bold text-slate-900 dark:text-white">What is the Median Net Worth by Age in Canada?</h2>
       <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-        According to Statistics Canada (SFS data), median net worth by age group is: <strong>Under 35 (CA$48,800)</strong>, <strong>35–44 (CA$234,400)</strong>, <strong>45–54 (CA$521,100)</strong>, <strong>55–64 (CA$690,000)</strong>, and <strong>65–74 (CA$543,200)</strong>. Median net worth includes home equity, RRSPs, TFSAs, and savings minus all debts.
+        According to Statistics Canada's 2023 Survey of Financial Security (in 2023 CAD), median family net worth is:
       </p>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs pt-1 tabular-nums">
+        <div class="p-2.5 rounded-xl bg-white/85 dark:bg-slate-950/60 border border-red-500/20">
+          <span class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Under 35</span>
+          <strong class="text-sm font-black text-slate-900 dark:text-white">CA$159,100</strong>
+          <span class="block text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">Mean $459.8k</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/85 dark:bg-slate-950/60 border border-red-500/20">
+          <span class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">35–44</span>
+          <strong class="text-sm font-black text-slate-900 dark:text-white">CA$409,300</strong>
+          <span class="block text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">Mean $753.5k</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/85 dark:bg-slate-950/60 border border-red-500/20">
+          <span class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">45–54</span>
+          <strong class="text-sm font-black text-slate-900 dark:text-white">CA$675,800</strong>
+          <span class="block text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">Mean $1.15M</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/85 dark:bg-slate-950/60 border border-red-500/20">
+          <span class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">55–64</span>
+          <strong class="text-sm font-black text-slate-900 dark:text-white">CA$873,400</strong>
+          <span class="block text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">Mean $1.35M</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white/85 dark:bg-slate-950/60 border border-red-500/20 col-span-2 sm:col-span-1">
+          <span class="block text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">65+</span>
+          <strong class="text-sm font-black text-slate-900 dark:text-white">CA$738,900</strong>
+          <span class="block text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">Mean $1.20M</span>
+        </div>
+      </div>
     </div>
 
     <!-- Calculator Card -->
@@ -91,133 +129,184 @@ const faqSchema = {
         </div>
         <input type="range" id="ca-age-slider" min="18" max="85" value="35" step="1"
           class="w-full h-2 rounded-full appearance-none accent-emerald-700 dark:accent-emerald-500 bg-slate-200 dark:bg-slate-800 cursor-pointer" />
-        <div class="flex justify-between text-xs text-slate-500 dark:text-slate-500 mt-1">
-          <span>18</span><span>85+</span>
+        <div class="flex justify-between text-xs text-slate-500 mt-1">
+          <span>18</span><span>35</span><span>50</span><span>65</span><span>85+</span>
         </div>
       </div>
 
       <!-- Net Worth Input -->
       <div>
-        <label for="ca-networth-input" class="block text-sm font-bold text-slate-900 dark:text-white mb-2">Your Net Worth (CAD)</label>
+        <div class="flex justify-between items-center mb-2 gap-2 flex-wrap">
+          <label for="ca-networth-input" class="text-sm font-bold text-slate-900 dark:text-white">Your Net Worth (CAD)</label>
+          <div class="flex gap-1.5 flex-wrap text-[11px]">
+            <button type="button" data-ca-preset="100000" class="ca-preset px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 text-slate-700 dark:text-slate-300 font-bold cursor-pointer">$100k</button>
+            <button type="button" data-ca-preset="409300" class="ca-preset px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 text-slate-700 dark:text-slate-300 font-bold cursor-pointer">35–44 Median</button>
+            <button type="button" data-ca-preset="1000000" class="ca-preset px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 text-slate-700 dark:text-slate-300 font-bold cursor-pointer">$1M</button>
+          </div>
+        </div>
         <div class="relative">
           <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 font-bold text-sm">CA$</span>
-          <input type="number" id="ca-networth-input" placeholder="234400" value="234400"
+          <input type="number" id="ca-networth-input" placeholder="409300" value="409300"
             class="w-full pl-12 pr-4 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-semibold text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/50" />
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-500 mt-1.5">Total assets minus total liabilities. Include home equity, RRSP, TFSA, investments, savings.</p>
+        <p class="text-xs text-slate-500 mt-1.5">Total assets minus total liabilities. Include home equity, RRSP, TFSA, employer pension, investments, and savings.</p>
       </div>
 
-      <button id="ca-calculate-btn" class="w-full py-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-[0.98] text-white font-extrabold text-base transition-all tracking-wide shadow-lg shadow-emerald-900/30">
+      <button id="ca-calculate-btn" class="w-full py-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-[0.98] text-white font-extrabold text-base transition-all tracking-wide shadow-lg shadow-emerald-900/30 cursor-pointer">
         Calculate My Canadian Percentile
       </button>
 
       <!-- Result -->
-      <div id="ca-result-panel" class="hidden space-y-5">
+      <div id="ca-result-panel" class="space-y-5">
         <div class="h-px bg-slate-200 dark:bg-slate-800"></div>
         <div class="text-center space-y-2">
-          <p class="text-sm font-semibold text-slate-600 dark:text-slate-400">Your Canadian Net Worth Percentile</p>
-          <div class="text-6xl font-black tracking-tighter" id="ca-percentile-display">—</div>
-          <p id="ca-result-summary" class="text-sm text-slate-700 dark:text-slate-400 leading-relaxed max-w-sm mx-auto"></p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Your Estimated Canadian Net Worth Percentile (<span id="ca-bracket-label">35–44</span>)</p>
+          <div class="text-5xl md:text-6xl font-black tracking-tighter text-blue-600 dark:text-blue-400" id="ca-percentile-display">50th</div>
+          <p id="ca-result-summary" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed max-w-md mx-auto">Right at the official 2023 Statistics Canada median for ages 35–44 (CA$409,300).</p>
+        </div>
+
+        <!-- Interactive SVG Percentile Bell Curve -->
+        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-400">
+            <span>Canadian Wealth Distribution Curve</span>
+            <span id="ca-curve-label" class="text-emerald-700 dark:text-emerald-400">You are at 50th percentile</span>
+          </div>
+          <div class="relative w-full h-24">
+            <svg class="w-full h-full overflow-visible" viewBox="0 0 400 80" preserveAspectRatio="none" role="img" aria-label="Canadian Wealth Distribution Curve">
+              <defs>
+                <linearGradient id="ca-curve-grad" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="#ef4444" stop-opacity="0.22" />
+                  <stop offset="50%" stop-color="#10b981" stop-opacity="0.26" />
+                  <stop offset="100%" stop-color="#059669" stop-opacity="0.34" />
+                </linearGradient>
+              </defs>
+              <path d="M 0,75 Q 100,75 160,55 T 200,10 T 240,55 Q 300,75 400,75 L 400,80 L 0,80 Z" fill="url(#ca-curve-grad)" />
+              <path d="M 0,75 Q 100,75 160,55 T 200,10 T 240,55 Q 300,75 400,75" fill="none" stroke="#10b981" stroke-width="2.8" />
+              <line x1="200" y1="10" x2="200" y2="76" stroke="currentColor" class="text-slate-400 dark:text-slate-600" stroke-dasharray="3 3" stroke-width="1.2" />
+              <circle id="ca-curve-dot" cx="200" cy="10" r="7" class="fill-emerald-600 stroke-white dark:stroke-slate-950" stroke-width="2.5" />
+            </svg>
+            <div class="flex justify-between text-[10px] font-bold text-slate-500 mt-0.5">
+              <span>10th</span><span>25th</span><span>Median (50th)</span><span>75th</span><span>99th</span>
+            </div>
+          </div>
         </div>
 
         <!-- Benchmark Grid -->
         <div>
-          <p class="text-xs font-bold text-slate-500 dark:text-slate-500 uppercase tracking-widest mb-3">🍁 Canadian Benchmarks for Your Age Group</p>
-          <div id="ca-benchmark-grid" class="grid grid-cols-2 gap-3"></div>
+          <p class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest mb-3">🍁 Benchmarks for Your Age Group (2023 CAD)</p>
+          <div id="ca-benchmark-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+            <strong>Official vs. derived:</strong> Median (50th) and Mean are published directly by Statistics Canada (2023 SFS). Bottom 25%, Top 25%, and Top 10% figures are interpolated estimates for educational comparison.
+          </p>
         </div>
+
+        <!-- Shareable PNG Scorecard -->
+        <ShareResultCard
+          idPrefix="ca"
+          countryLabel="Canada"
+          sourceLabel="Source: Statistics Canada SFS (2023, in 2023 CAD)"
+          buttonText="Save Canada Scorecard (PNG)"
+        />
       </div>
     </div>
 
-    <!-- Content Section -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Net Worth Distribution in Canada by Age</h2>
-      <p class="text-slate-700 dark:text-slate-400 leading-relaxed">
-        Understanding where you stand financially in Canada requires real data — not generalized guesses. The Statistics Canada Survey of Financial Security (SFS) is the authoritative source for household wealth in Canada, surveying thousands of Canadian families across all provinces and territories.
-      </p>
-      <p class="text-slate-700 dark:text-slate-400 leading-relaxed">
-        The median Canadian household net worth in 2019 was approximately <strong class="text-slate-900 dark:text-white">$329,900 CAD</strong> across all age groups. However, this figure varies enormously by age. Younger Canadians are typically still building their wealth through homeownership and retirement savings, while those aged 55–64 hold peak accumulated wealth before drawing down retirement assets.
+    <!-- 2019 vs 2023 StatCan SFS Shift Table -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">2019 vs. 2023 Canadian Net Worth Shift</h2>
+        <a href="/global-net-worth-comparison" class="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline">Compare Canada vs US, UK, AU &amp; NZ →</a>
+      </div>
+      <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+        Statistics Canada's <strong>2023 Survey of Financial Security (SFS)</strong> shows dramatic balance-sheet growth among Canadian economic families compared to the 2019 survey. Overall median net worth climbed from <strong class="text-slate-900 dark:text-white">CA$329,900</strong> to <strong class="text-slate-900 dark:text-white">CA$519,700</strong> — a <strong>+57.5% nominal increase</strong> driven by home equity appreciation, registered investments, and employer pension values. Note that averages (means) sit far above medians because of high-net-worth concentration.
       </p>
 
-      <!-- Data Table -->
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-        <table class="w-full text-sm">
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <table class="w-full text-xs sm:text-sm tabular-nums">
           <thead>
             <tr class="bg-emerald-700 text-white">
               <th class="text-left px-4 py-3 font-bold">Age Group</th>
-              <th class="text-right px-4 py-3 font-bold">Median Net Worth</th>
-              <th class="text-right px-4 py-3 font-bold hidden sm:table-cell">Top 25%</th>
-              <th class="text-right px-4 py-3 font-bold hidden sm:table-cell">Top 10%</th>
+              <th class="text-right px-4 py-3 font-bold hidden sm:table-cell">2019 Median*</th>
+              <th class="text-right px-4 py-3 font-bold">2023 Median</th>
+              <th class="text-right px-4 py-3 font-bold">Shift vs '19*</th>
+              <th class="text-right px-4 py-3 font-bold">2023 Mean</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">Under 35</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$48,800</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$158,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$380,000</td>
+              <td class="px-4 py-3 font-bold text-slate-900 dark:text-white">Under 35</td>
+              <td class="px-4 py-3 text-right text-slate-500 dark:text-slate-400 hidden sm:table-cell">CA$48,800</td>
+              <td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">CA$159,100</td>
+              <td class="px-4 py-3 text-right font-bold text-emerald-700 dark:text-emerald-400">+226.0%</td>
+              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$459,800</td>
             </tr>
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">35–44</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$234,400</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$620,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$1,200,000</td>
+              <td class="px-4 py-3 font-bold text-slate-900 dark:text-white">35–44</td>
+              <td class="px-4 py-3 text-right text-slate-500 dark:text-slate-400 hidden sm:table-cell">CA$234,400</td>
+              <td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">CA$409,300</td>
+              <td class="px-4 py-3 text-right font-bold text-emerald-700 dark:text-emerald-400">+74.6%</td>
+              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$753,500</td>
             </tr>
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">45–54</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$521,100</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$1,100,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$2,200,000</td>
+              <td class="px-4 py-3 font-bold text-slate-900 dark:text-white">45–54</td>
+              <td class="px-4 py-3 text-right text-slate-500 dark:text-slate-400 hidden sm:table-cell">CA$521,100</td>
+              <td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">CA$675,800</td>
+              <td class="px-4 py-3 text-right font-bold text-emerald-700 dark:text-emerald-400">+29.7%</td>
+              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$1,150,800</td>
             </tr>
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">55–64</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$690,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$1,500,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$3,000,000</td>
+              <td class="px-4 py-3 font-bold text-slate-900 dark:text-white">55–64</td>
+              <td class="px-4 py-3 text-right text-slate-500 dark:text-slate-400 hidden sm:table-cell">CA$690,000</td>
+              <td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">CA$873,400</td>
+              <td class="px-4 py-3 text-right font-bold text-emerald-700 dark:text-emerald-400">+26.6%</td>
+              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$1,347,300</td>
             </tr>
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">65–74</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$543,200</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$1,300,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$2,700,000</td>
+              <td class="px-4 py-3 font-bold text-slate-900 dark:text-white">65+</td>
+              <td class="px-4 py-3 text-right text-slate-500 dark:text-slate-400 hidden sm:table-cell">CA$543,200†</td>
+              <td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">CA$738,900</td>
+              <td class="px-4 py-3 text-right font-bold text-slate-500 dark:text-slate-400">—†</td>
+              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$1,204,500</td>
             </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">75+</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">CA$430,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$1,050,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">CA$2,200,000</td>
+            <tr class="bg-emerald-500/5 font-bold">
+              <td class="px-4 py-3 font-extrabold text-slate-900 dark:text-white">All Families</td>
+              <td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400 hidden sm:table-cell">CA$329,900</td>
+              <td class="px-4 py-3 text-right font-black text-emerald-700 dark:text-emerald-400">CA$519,700</td>
+              <td class="px-4 py-3 text-right font-bold text-emerald-700 dark:text-emerald-400">+57.5%</td>
+              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">—</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-slate-500 dark:text-slate-500 text-center">Source: Statistics Canada, Survey of Financial Security (SFS), 2019</p>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+        *2019 figures reflect published nominal 2019 SFS dollars; 2023 figures are in 2023 CAD (cumulative Canadian CPI inflation 2019–2023 was ~16%, so real gains are smaller than nominal percentages). †2019 figure shown for reference is the 65–74 bracket; 2023 StatCan summary groups 65+ together.
+      </p>
     </section>
 
     <!-- What's Counted -->
     <section class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-4">
       <h2 class="text-lg font-bold text-slate-900 dark:text-white">What Counts as Net Worth in Canada?</h2>
-      <div class="grid sm:grid-cols-2 gap-3">
+      <div class="grid sm:grid-cols-2 gap-4">
         <div>
           <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide mb-2">✅ Assets (Add These)</p>
-          <ul class="space-y-1 text-sm text-slate-700 dark:text-slate-400">
-            <li>• Primary residence equity</li>
+          <ul class="space-y-1 text-sm text-slate-700 dark:text-slate-300">
+            <li>• Primary residence market value</li>
             <li>• RRSP / RRIF balances</li>
-            <li>• TFSA balances</li>
-            <li>• Employer pension (DB/DC)</li>
+            <li>• TFSA &amp; FHSA balances</li>
+            <li>• Employer pension (DB/DC) value</li>
             <li>• Non-registered investments</li>
-            <li>• Cash and savings accounts</li>
-            <li>• Other real estate</li>
-            <li>• Business ownership value</li>
+            <li>• Cash and high-interest savings</li>
+            <li>• Investment real estate &amp; business equity</li>
           </ul>
         </div>
         <div>
-          <p class="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wide mb-2">❌ Liabilities (Subtract These)</p>
-          <ul class="space-y-1 text-sm text-slate-700 dark:text-slate-400">
+          <p class="text-xs font-bold text-rose-700 dark:text-rose-400 uppercase tracking-wide mb-2">❌ Liabilities (Subtract These)</p>
+          <ul class="space-y-1 text-sm text-slate-700 dark:text-slate-300">
             <li>• Mortgage balance</li>
-            <li>• Home equity line of credit</li>
-            <li>• Car loans</li>
+            <li>• Home equity line of credit (HELOC)</li>
+            <li>• Vehicle loans</li>
             <li>• Student loans</li>
-            <li>• Credit card debt</li>
-            <li>• Personal loans</li>
+            <li>• Credit card balances</li>
+            <li>• Personal loans &amp; lines of credit</li>
           </ul>
         </div>
       </div>
@@ -231,8 +320,8 @@ const faqSchema = {
           <span>What is the average net worth by age in Canada?</span>
           <span class="text-slate-500 dark:text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
         </summary>
-        <p class="text-slate-700 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-          Based on Statistics Canada SFS 2019 data, median net worth by age is approximately: Under 35 (~CA$48,800); 35–44 (~CA$234,400); 45–54 (~CA$521,100); 55–64 (~CA$690,000); 65–74 (~CA$543,200). Note that median figures are much more representative than averages, which are inflated by ultra-high-net-worth Canadians.
+        <p class="text-slate-700 dark:text-slate-300 mt-3 text-sm leading-relaxed">
+          Based on Statistics Canada's 2023 SFS (released October 2024, in 2023 CAD), median family net worth is: Under 35 (CA$159,100; mean CA$459,800); 35–44 (CA$409,300; mean CA$753,500); 45–54 (CA$675,800; mean CA$1,150,800); 55–64 (CA$873,400; mean CA$1,347,300); and 65+ (CA$738,900; mean CA$1,204,500). Overall median net worth across all Canadian families is CA$519,700.
         </p>
       </details>
       <details class="p-5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/40 cursor-pointer group shadow-sm">
@@ -240,8 +329,8 @@ const faqSchema = {
           <span>What is a good net worth at 40 in Canada?</span>
           <span class="text-slate-500 dark:text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
         </summary>
-        <p class="text-slate-700 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-          In the 35–44 age bracket, a net worth of CA$234,400 puts you at the 50th percentile (median). Having CA$620,000+ puts you in the top 25%, and CA$1.2M+ puts you in the top 10% of Canadians in that age group. Toronto and Vancouver homeowners often have higher net worths due to elevated real estate values.
+        <p class="text-slate-700 dark:text-slate-300 mt-3 text-sm leading-relaxed">
+          In the 35–44 age bracket, a net worth of CA$409,300 puts you at the official 2023 median (50th percentile). Because wealth is right-skewed, the average (mean) is CA$753,500. Homeowners in high-cost markets like Toronto and Vancouver often sit well above national medians due to elevated residential equity.
         </p>
       </details>
       <details class="p-5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/40 cursor-pointer group shadow-sm">
@@ -249,22 +338,44 @@ const faqSchema = {
           <span>Does Canadian net worth include CPP and home equity?</span>
           <span class="text-slate-500 dark:text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
         </summary>
-        <p class="text-slate-700 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-          The Statistics Canada SFS includes home equity (market value minus mortgage balance), RRSP/RRIF/TFSA balances, and employer pension values. CPP entitlements (government pension) are typically <em>not</em> included in the SFS net worth calculation as they are not a tradeable asset. When comparing your net worth, you should generally use the same definition: include home equity and registered accounts, but exclude expected CPP/OAS benefits.
+        <p class="text-slate-700 dark:text-slate-300 mt-3 text-sm leading-relaxed">
+          The Statistics Canada SFS includes home equity (market value minus mortgage), RRSP/RRIF/TFSA balances, and employer pension values. Government CPP/OAS entitlements are <em>not</em> counted because they are not tradeable assets.
+        </p>
+      </details>
+      <details class="p-5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/40 cursor-pointer group shadow-sm">
+        <summary class="text-base font-semibold text-slate-900 dark:text-white flex justify-between items-center list-none">
+          <span>Why is Canada's median net worth higher than the US in local currency?</span>
+          <span class="text-slate-500 dark:text-slate-400 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+        </summary>
+        <p class="text-slate-700 dark:text-slate-300 mt-3 text-sm leading-relaxed">
+          Three factors drive the gap: (1) Statistics Canada includes employer pension plan values directly in family net worth, whereas the US Fed SCF excludes most defined-benefit pension wealth; (2) the Canadian dollar trades lower than USD (approx. 1 USD ≈ 1.435 CAD as of Dec 2026); and (3) Canadian housing prices rose steeply relative to incomes. See our <a href="/global-net-worth-comparison" class="text-emerald-700 dark:text-emerald-400 underline font-semibold">5-Country Global Comparison</a> and <a href="/usa-vs-canada-net-worth" class="text-emerald-700 dark:text-emerald-400 underline font-semibold">USA vs. Canada breakdown</a>.
         </p>
       </details>
     </section>
 
-    <!-- Source Attribution -->
-    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-500 space-y-1">
-      <p class="font-bold text-slate-700 dark:text-slate-400">🍁 Data Source & Methodology</p>
-      <p>Statistics Canada, Survey of Financial Security (SFS), 2019. Reproduced and distributed on an "as is" basis with the permission of Statistics Canada. The percentile estimates in this calculator are derived from the published SFS microdata percentile tables. All figures are in Canadian dollars (CAD). Data reflects pre-pandemic household wealth distribution.</p>
-      <p>For US data, see our <a href="/" class="text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 underline">Federal Reserve Net Worth Calculator</a>. For UK data, see our <a href="/net-worth-by-age-uk" class="text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 underline">UK ONS Net Worth Calculator</a>.</p>
+    <!-- Authoritative E-E-A-T Sources Box -->
+    <DataSourcesBox
+      methodology="Median and mean Canadian family net worth figures come directly from Statistics Canada's 2023 Survey of Financial Security (released October 29, 2024, reported in 2023 Canadian dollars). The calculator's non-median percentile thresholds (10th, 25th, 75th, 90th, 99th) are derived reference benchmarks linearly interpolated around published medians and means."
+      lastVerified="December 2026"
+      sources={[
+        { label: "Statistics Canada (2023 SFS)", dataset: "The Daily — Survey of Financial Security, 2023 (released Oct 29, 2024)", url: "https://www150.statcan.gc.ca/n1/daily-quotidien/241029/dq241029a-eng.htm" },
+        { label: "US Federal Reserve SCF", dataset: "Cross-check US 2025 benchmark comparison", url: "https://www.federalreserve.gov/econres/scfindex.htm" }
+      ]}
+    />
+
+    <!-- Internal Country Links -->
+    <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+      <a href="/" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 text-slate-800 dark:text-slate-200 transition-colors">🇺🇸 US Calculator</a>
+      <a href="/usa-vs-canada-net-worth" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 text-slate-800 dark:text-slate-200 transition-colors">🇺🇸 vs 🍁 USA vs Canada</a>
+      <a href="/global-net-worth-comparison" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 transition-colors">🌐 5-Country Global Study</a>
+      <a href="/net-worth-by-age-uk" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 text-slate-800 dark:text-slate-200 transition-colors">🇬🇧 UK Calculator</a>
+      <a href="/net-worth-by-age-australia" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 text-slate-800 dark:text-slate-200 transition-colors">🇦🇺 Australia Calculator</a>
+      <a href="/net-worth-by-age-nz" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 text-slate-800 dark:text-slate-200 transition-colors">🇳🇿 NZ Calculator</a>
     </div>
 
     <!-- Curated Financial Literacy Books (Amazon Associates) -->
-    <WealthBooks 
-      title="Proven Wealth Bestsellers: TFSA, RRSP & Index Compounding" 
+    <WealthBooks
+      title="Proven Wealth Bestsellers: TFSA, RRSP & Index Compounding"
       subtitle="The essential personal finance books to build generational wealth and accelerate financial independence in Canada."
     />
 
@@ -272,13 +383,14 @@ const faqSchema = {
 </Layout>
 
 <script is:inline>
+  // Official StatCan 2023 SFS medians & means (2023 CAD).
+  // Non-median thresholds (p10/p25/p75/p90/p95/p99) are derived educational benchmarks.
   const caBrackets = {
-    under_35: { p10: -8000, p25: 2500, p50: 48800, p75: 158000, p90: 380000, p95: 620000, p99: 1500000 },
-    b35_44:   { p10: -15000, p25: 28000, p50: 234400, p75: 620000, p90: 1200000, p95: 2100000, p99: 5500000 },
-    b45_54:   { p10: -5000, p25: 68000, p50: 521100, p75: 1100000, p90: 2200000, p95: 3900000, p99: 9800000 },
-    b55_64:   { p10: 2000, p25: 120000, p50: 690000, p75: 1500000, p90: 3000000, p95: 5400000, p99: 14000000 },
-    b65_74:   { p10: 5000, p25: 140000, p50: 543200, p75: 1300000, p90: 2700000, p95: 4900000, p99: 13000000 },
-    b75_plus: { p10: 4000, p25: 95000, p50: 430000, p75: 1050000, p90: 2200000, p95: 3900000, p99: 10500000 }
+    under_35: { p10: 2000,   p25: 38000,  p50: 159100, mean: 459800,  p75: 420000,  p90: 850000,  p95: 1350000, p99: 2900000 },
+    b35_44:   { p10: 10000,  p25: 120000, p50: 409300, mean: 753500,  p75: 950000,  p90: 1700000, p95: 2700000, p99: 5800000 },
+    b45_54:   { p10: 25000,  p25: 230000, p50: 675800, mean: 1150800, p75: 1450000, p90: 2650000, p95: 4200000, p99: 8900000 },
+    b55_64:   { p10: 40000,  p25: 320000, p50: 873400, mean: 1347300, p75: 1850000, p90: 3300000, p95: 5100000, p99: 10800000 },
+    b65_plus: { p10: 45000,  p25: 290000, p50: 738900, mean: 1204500, p75: 1620000, p90: 2950000, p95: 4600000, p99: 9800000 }
   };
 
   function getBracketCA(age) {
@@ -286,79 +398,138 @@ const faqSchema = {
     if (age < 45) return { key: 'b35_44', label: '35–44' };
     if (age < 55) return { key: 'b45_54', label: '45–54' };
     if (age < 65) return { key: 'b55_64', label: '55–64' };
-    if (age < 75) return { key: 'b65_74', label: '65–74' };
-    return { key: 'b75_plus', label: '75+' };
+    return { key: 'b65_plus', label: '65+' };
   }
 
-  function estimatePercentileCA(nw, brackets) {
+  function estimatePercentileCA(nw, b) {
+    if (nw <= 0) return 5;
     const pts = [
-      [0, brackets.p10], [10, brackets.p10], [25, brackets.p25],
-      [50, brackets.p50], [75, brackets.p75], [90, brackets.p90],
-      [95, brackets.p95], [99, brackets.p99], [100, brackets.p99 * 3]
+      [0, 0], [10, b.p10], [25, b.p25], [50, b.p50],
+      [75, b.p75], [90, b.p90], [95, b.p95], [99, b.p99], [100, b.p99 * 2.5]
     ];
     for (let i = 1; i < pts.length; i++) {
       if (nw <= pts[i][1]) {
-        const [p1, v1] = pts[i-1], [p2, v2] = pts[i];
+        const [p1, v1] = pts[i - 1], [p2, v2] = pts[i];
         if (v2 === v1) return p1;
-        return Math.round(p1 + (p2 - p1) * (nw - v1) / (v2 - v1));
+        return Math.max(1, Math.min(99, Math.round(p1 + (p2 - p1) * (nw - v1) / (v2 - v1))));
       }
     }
     return 99;
   }
 
+  function bellY(x) {
+    // Smooth SVG Gaussian matching M 0,75 Q 100,75 160,55 T 200,10 T 240,55 Q 300,75 400,75
+    const t = (x - 200) / 72;
+    return 75 - 65 * Math.exp(-0.5 * t * t);
+  }
+
   function fmtCA(n) {
-    if (Math.abs(n) >= 1e6) return 'CA$' + (n/1e6).toFixed(1) + 'M';
-    if (Math.abs(n) >= 1e3) return 'CA$' + Math.round(n/1000) + 'k';
-    return 'CA$' + n.toLocaleString();
+    if (Math.abs(n) >= 1e6) return 'CA$' + (n / 1e6).toFixed(2).replace(/\.00$/, '') + 'M';
+    if (Math.abs(n) >= 1e3) return 'CA$' + Math.round(n / 1000).toLocaleString() + 'k';
+    return 'CA$' + Math.round(n).toLocaleString();
   }
 
   const ageSlider = document.getElementById('ca-age-slider');
   const ageDisplay = document.getElementById('ca-age-display');
   const nwInput = document.getElementById('ca-networth-input');
   const calcBtn = document.getElementById('ca-calculate-btn');
-  const resultPanel = document.getElementById('ca-result-panel');
+  const bracketLabel = document.getElementById('ca-bracket-label');
   const percentileDisplay = document.getElementById('ca-percentile-display');
   const resultSummary = document.getElementById('ca-result-summary');
   const benchmarkGrid = document.getElementById('ca-benchmark-grid');
+  const curveDot = document.getElementById('ca-curve-dot');
+  const curveLabel = document.getElementById('ca-curve-label');
 
-  ageSlider.addEventListener('input', () => {
-    ageDisplay.textContent = ageSlider.value + ' years old';
-  });
+  let lastStateCA = { age: 35, nw: 409300, pct: 50, median: 409300, bracketLabel: '35–44' };
 
-  calcBtn.addEventListener('click', () => {
-    const age = parseInt(ageSlider.value);
+  function renderCA(scrollToResult) {
+    const age = parseInt(ageSlider.value, 10) || 35;
     const nw = parseFloat(nwInput.value) || 0;
     const bracket = getBracketCA(age);
     const b = caBrackets[bracket.key];
     const pct = estimatePercentileCA(nw, b);
+    lastStateCA = { age, nw, pct, median: b.p50, bracketLabel: bracket.label };
 
-    let color = pct >= 90 ? '#059669' : pct >= 75 ? '#10b981' : pct >= 50 ? '#3b82f6' : pct >= 25 ? '#f59e0b' : '#ef4444';
-    percentileDisplay.textContent = pct + 'th';
+    ageDisplay.textContent = age + ' years old';
+    bracketLabel.textContent = bracket.label;
+
+    const color = pct >= 90 ? '#059669' : pct >= 75 ? '#10b981' : pct >= 50 ? '#2563eb' : pct >= 25 ? '#d97706' : '#dc2626';
+    percentileDisplay.textContent = pct >= 99 ? 'Top 1%' : pct + 'th';
     percentileDisplay.style.color = color;
 
-    let msg = pct >= 99 ? 'You are in the top 1% of Canadian wealth for your age. Exceptional.' :
-              pct >= 90 ? 'Top 10% in Canada for your age group. Financially very strong.' :
-              pct >= 75 ? 'Top 25% of Canadians your age. Above average wealth.' :
-              pct >= 50 ? 'Above the median Canadian for your age.' :
-              pct >= 25 ? 'Below median, but ahead of the bottom quarter.' :
-              'Below the 25th percentile — earlier stages of wealth building.';
+    const msg =
+      pct >= 99 ? `Estimated top 1% of Canadian families aged ${bracket.label}.` :
+      pct >= 90 ? `Estimated top 10% in Canada for ages ${bracket.label} — well above the ${fmtCA(b.p50)} median.` :
+      pct >= 75 ? `Estimated top 25% of Canadians aged ${bracket.label} (mean: ${fmtCA(b.mean)}).` :
+      pct >= 50 ? `At or above the official 2023 StatCan median (${fmtCA(b.p50)}) for ages ${bracket.label}.` :
+      pct >= 25 ? `Below the official ${fmtCA(b.p50)} median, ahead of roughly a quarter of peers.` :
+      `Early wealth-building stage relative to the ${fmtCA(b.p50)} median for ages ${bracket.label}.`;
     resultSummary.textContent = msg;
 
+    const dotX = Math.max(12, Math.min(388, (pct / 100) * 400));
+    const dotY = bellY(dotX);
+    if (curveDot) {
+      curveDot.setAttribute('cx', dotX.toFixed(1));
+      curveDot.setAttribute('cy', dotY.toFixed(1));
+    }
+    if (curveLabel) curveLabel.textContent = `You are at ~${pct}th percentile`;
+
     const bmarks = [
-      { label: 'Bottom 25%', val: b.p25, pct: 25 },
-      { label: 'Median (50%)', val: b.p50, pct: 50 },
-      { label: 'Top 25%', val: b.p75, pct: 75 },
-      { label: 'Top 10%', val: b.p90, pct: 90 }
+      { label: 'Est. 25th*', val: b.p25, pct: 25, official: false },
+      { label: 'Official Median', val: b.p50, pct: 50, official: true },
+      { label: 'Official Mean', val: b.mean, pct: 70, official: true },
+      { label: 'Est. Top 10%*', val: b.p90, pct: 90, official: false }
     ];
     benchmarkGrid.innerHTML = bmarks.map(bm => {
-      const isHighlighted = pct >= bm.pct;
-      return `<div class="p-3 rounded-xl border ${isHighlighted ? 'border-emerald-500/50 bg-emerald-50 dark:bg-emerald-900/10' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40'}">
-        <div class="text-xs font-bold ${isHighlighted ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-500'} uppercase tracking-wide">${bm.label}</div>
-        <div class="text-base font-black mt-0.5 text-slate-900 dark:text-white">${fmtCA(bm.val)}</div>
+      const hit = nw >= bm.val;
+      return `<div class="p-3 rounded-xl border ${hit ? 'border-emerald-500/50 bg-emerald-50 dark:bg-emerald-900/15' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40'}">
+        <div class="text-[11px] font-bold ${bm.official ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'} uppercase tracking-wide">${bm.label}</div>
+        <div class="text-sm sm:text-base font-black mt-0.5 text-slate-900 dark:text-white tabular-nums">${fmtCA(bm.val)}</div>
       </div>`;
     }).join('');
 
-    resultPanel.classList.remove('hidden');
-    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (scrollToResult) {
+      document.getElementById('ca-result-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  ageSlider.addEventListener('input', () => renderCA(false));
+  nwInput.addEventListener('input', () => renderCA(false));
+  calcBtn.addEventListener('click', () => renderCA(true));
+
+  document.querySelectorAll('.ca-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      nwInput.value = btn.getAttribute('data-ca-preset');
+      renderCA(false);
+    });
   });
+
+  // Share PNG Scorecard + Copy Link
+  document.getElementById('ca-share-png-btn')?.addEventListener('click', () => {
+    if (typeof window.renderWealthScorecard !== 'function') return;
+    const topPct = Math.max(1, 100 - lastStateCA.pct);
+    window.renderWealthScorecard({
+      country: 'Canada',
+      ageText: `Age ${lastStateCA.age}`,
+      netWorthText: fmtCA(lastStateCA.nw),
+      percentile: lastStateCA.pct,
+      topText: lastStateCA.pct >= 50 ? `Top ${topPct}%` : `${lastStateCA.pct}th %ile`,
+      medianText: fmtCA(lastStateCA.median),
+      sourceText: 'Source: Statistics Canada SFS (2023, in 2023 CAD)',
+      filename: `canada-net-worth-scorecard-age-${lastStateCA.age}.png`
+    });
+  });
+
+  document.getElementById('ca-copy-link-btn')?.addEventListener('click', () => {
+    const lbl = document.getElementById('ca-copy-link-label');
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      if (lbl) {
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = 'Copy Link'; }, 2000);
+      }
+    }).catch(() => {});
+  });
+
+  // Initial sync
+  renderCA(false);
 </script>

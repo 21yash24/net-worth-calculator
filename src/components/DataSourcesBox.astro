@@ -1,0 +1,59 @@
+---
+interface SourceItem {
+  label: string;
+  dataset: string;
+  url: string;
+  note?: string;
+}
+
+interface Props {
+  title?: string;
+  methodology: string;
+  lastVerified?: string;
+  sources: SourceItem[];
+}
+
+const {
+  title = "Official Data Sources & Methodology",
+  methodology,
+  lastVerified = "December 2026",
+  sources
+} = Astro.props;
+---
+
+<section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-5 sm:p-6 space-y-4 my-10">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+      {title}
+    </h2>
+    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+      Last Verified: {lastVerified}
+    </span>
+  </div>
+
+  <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+    {methodology}
+  </p>
+
+  <ul class="space-y-2 text-xs">
+    {sources.map((s) => (
+      <li class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+        <a
+          href={s.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-emerald-700 dark:text-emerald-400 hover:underline shrink-0"
+        >
+          {s.label} ↗
+        </a>
+        <span class="text-slate-600 dark:text-slate-400">
+          {s.dataset}{s.note ? ` — ${s.note}` : ''}
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed pt-1">
+    <strong>Educational use only:</strong> Percentiles between published survey brackets are linearly interpolated for comparison. Always verify major financial decisions against primary government releases or a licensed fiduciary advisor.
+  </p>
+</section>
