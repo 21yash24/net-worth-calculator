@@ -4,6 +4,7 @@ import WealthBooks from '../components/WealthBooks.astro';
 import TrustBadge from '../components/TrustBadge.astro';
 import AuthorBio from '../components/AuthorBio.astro';
 import FeaturedToolsHub from '../components/FeaturedToolsHub.astro';
+import DataSourcesBox from '../components/DataSourcesBox.astro';
 
 const title = "Am I Rich? (2026 Wealth Class Calculator) – Middle Class, Upper Middle or Rich?";
 const description = "Are you middle class, upper middle class, or rich? Check your exact US wealth class percentile benchmarked against official Federal Reserve SCF net worth data.";
@@ -90,8 +91,8 @@ const classFaq = {
 
     <!-- E-E-A-T Verified Trust Header Badge -->
     <TrustBadge 
-      source="Federal Reserve SCF & Private Banking Standards" 
-      updatedDate="October 2026" 
+      source="US Federal Reserve 2025 SCF (Oct 2026) & Private Banking Standards" 
+      updatedDate="December 2026" 
       readTime="4 min read" 
     />
 
@@ -157,12 +158,13 @@ const classFaq = {
               <span class="text-[11px] text-slate-500 dark:text-slate-400">4% rule early retirement target →</span>
             </a>
           </div>
+        </div>
         <!-- Master Wealth Vault Callout (Replaces third-party tracker) -->
-        <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-teal-950/40 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-left shadow-lg">
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-slate-900 to-teal-950/90 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-left shadow-lg">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
               <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider">🏆 PAW Formula Included</span>
-              <span class="text-xs text-amber-400 font-bold">⭐ $3 Early Access</span>
+              <span class="text-xs text-amber-400 font-bold">⭐ $4 Early Access</span>
             </div>
             <h4 class="text-base font-extrabold text-white">Track Your Stanley &amp; Danko Wealth Class in the Master Vault</h4>
             <p class="text-xs text-slate-300 max-w-md leading-relaxed">
@@ -173,7 +175,7 @@ const classFaq = {
             href="/tracker-template" 
             class="shrink-0 inline-flex items-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-extrabold text-xs transition-all shadow-md active:scale-95"
           >
-            <span>Get Master Vault ($3)</span>
+            <span>Get Master Vault ($4)</span>
             <span>→</span>
           </a>
         </div>
@@ -236,10 +238,10 @@ const classFaq = {
           What does it truly mean to be "rich" in America? According to the Charles Schwab Modern Wealth Survey, Americans on average state that a household needs a <strong>net worth of $2.2 Million USD</strong> to be considered wealthy. However, statistical data from the US Federal Reserve Survey of Consumer Finances (SCF) reveals a more nuanced reality:
         </p>
         <ul class="list-disc pl-6 space-y-2 text-sm leading-relaxed">
-          <li><strong>$192,700 USD:</strong> The median net worth of all US households (50th percentile).</li>
-          <li><strong>$1,063,700 USD:</strong> The average (mean) net worth in America, skewed heavily by top 1% multi-millionaires.</li>
-          <li><strong>$1,170,000 USD:</strong> The threshold required to rank in the top 5% of US wealth.</li>
-          <li><strong>$5,810,000 USD:</strong> The threshold required to join the top 1% of American households.</li>
+          <li><strong>$215,900 USD:</strong> The official 2025 Federal Reserve SCF median net worth of all US families (50th percentile, released Oct 2026 in 2025 USD).</li>
+          <li><strong>$1,241,500 USD:</strong> The average (mean) net worth in America, skewed heavily by top 1% multi-millionaires (5.75× the median).</li>
+          <li><strong>~$1,170,000+ USD:</strong> Approximate reference threshold near the top 5% of US wealth (varies sharply by age).</li>
+          <li><strong>~$5,810,000+ USD:</strong> Approximate reference threshold often cited for the top 1% of US households across all ages.</li>
         </ul>
       </section>
 
@@ -278,6 +280,15 @@ const classFaq = {
     <FeaturedToolsHub currentPath="/wealth-class-calculator" />
 
     <!-- Author & Editorial E-E-A-T Oversight -->
+    <DataSourcesBox
+      methodology="Overall US median ($215,900) and mean ($1,241,500) reflect Table 2 of the Federal Reserve Board's 2025 Survey of Consumer Finances (released October 2026, in 2025 USD). HNW/VHNW/UHNW bands follow standard private banking conventions."
+      lastVerified="December 2026"
+      sources={[
+        { label: "US Federal Reserve SCF", dataset: "Survey of Consumer Finances (2022–2025 release, Table 2)", url: "https://www.federalreserve.gov/econres/scfindex.htm" },
+        { label: "5-Country Global Study", dataset: "Compare US wealth class against CA, UK, AU & NZ", url: "https://getnetworthcalculator.com/global-net-worth-comparison" }
+      ]}
+    />
+
     <AuthorBio className="mt-12" />
 
   </main>

@@ -1,0 +1,369 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ShareResultCard from '../components/ShareResultCard.astro';
+import DataSourcesBox from '../components/DataSourcesBox.astro';
+import AuthorBio from '../components/AuthorBio.astro';
+
+const title = "Am I Behind? Net Worth Catch-Up Calculator (2026) — Fed 2025 Data";
+const description = "Find the exact age and year you will catch up to the US median (50th), top 25%, or top 10% net worth percentile — dynamically adjusted as you age into older Federal Reserve SCF brackets.";
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Am I Behind? Net Worth Catch-Up Calculator",
+  "url": "https://getnetworthcalculator.com/am-i-behind-net-worth-calculator",
+  "description": description,
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is catching up to the median net worth harder than it looks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The median net worth is a moving target: as you age from your 30s into your 40s, 50s, and 60s, the US Federal Reserve 2025 SCF median jumps from $33,000 (under 35) to $155,600 (35–44), $253,700 (45–54), $411,900 (55–64), $431,300 (65–74), and $504,900 (75+). This calculator models that moving age curve year by year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What real investment return rate should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because Federal Reserve SCF benchmarks are shown in constant 2025 dollars, using an inflation-adjusted (real) return like 5% to 7% for a diversified stock-bond portfolio gives a realistic apples-to-apples projection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator store my financial numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every calculation and SVG chart renders 100% locally inside your browser JavaScript engine. Zero data leaves your device."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 md:py-14 space-y-10">
+
+    <!-- Hero -->
+    <header class="text-center space-y-4 max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
+        <span>Moving-Target Simulator</span>
+        <span aria-hidden="true">•</span>
+        <span>2025 Fed SCF</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+        Am I Behind on Net Worth?
+        <span class="block text-emerald-700 dark:text-emerald-400 text-xl sm:text-2xl md:text-3xl font-extrabold mt-1">
+          Interactive Catch-Up Timeline Calculator
+        </span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+        Most calculators compare you against <em>today's</em> median — ignoring that the benchmark climbs every decade. Enter your age, net worth, and monthly savings to see the <strong>exact year and age</strong> you overtake the 50th, 75th, and 90th percentiles.
+      </p>
+    </header>
+
+    <!-- Main Interactive Simulator -->
+    <section class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/50 shadow-xl shadow-slate-200/40 dark:shadow-none p-5 sm:p-8 space-y-7">
+
+      <!-- Inputs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="space-y-1.5">
+          <label for="cu-age" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Current Age</label>
+          <input id="cu-age" type="number" min="18" max="75" value="31" class="w-full px-3.5 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/50" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="cu-nw" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Current Net Worth ($)</label>
+          <input id="cu-nw" type="number" step="5000" value="45000" class="w-full px-3.5 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/50" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="cu-save" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Monthly Savings ($)</label>
+          <input id="cu-save" type="number" min="0" step="100" value="1200" class="w-full px-3.5 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/50" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="cu-rate" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Real Return (%/yr)</label>
+          <select id="cu-rate" class="w-full px-3.5 py-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500/50">
+            <option value="0.04">4% (Conservative)</option>
+            <option value="0.06" selected>6% (Real Balanced)</option>
+            <option value="0.07">7% (Real Stocks)</option>
+            <option value="0.09">9% (Aggressive)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Preset Scenarios -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px]">Try scenario:</span>
+        <button type="button" data-age="27" data-nw="-15000" data-save="750" class="cu-preset px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-700 font-bold text-slate-800 dark:text-slate-200 cursor-pointer">27 w/ Student Debt (-$15K)</button>
+        <button type="button" data-age="35" data-nw="90000" data-save="1500" class="cu-preset px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-700 font-bold text-slate-800 dark:text-slate-200 cursor-pointer">35 Catching Up ($90K)</button>
+        <button type="button" data-age="42" data-nw="350000" data-save="2500" class="cu-preset px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-700 font-bold text-slate-800 dark:text-slate-200 cursor-pointer">42 Pushing Top 10%</button>
+      </div>
+
+      <!-- 3 Milestone Result Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 tabular-nums">
+        <div class="p-5 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 dark:bg-emerald-950/30 space-y-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Median (50th %ile)</span>
+          <div id="cu-m50-age" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">—</div>
+          <p id="cu-m50-sub" class="text-xs text-slate-700 dark:text-slate-300"></p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-sky-500/35 bg-sky-500/10 dark:bg-sky-950/30 space-y-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800 dark:text-sky-300">Top 25% (75th %ile)</span>
+          <div id="cu-m75-age" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">—</div>
+          <p id="cu-m75-sub" class="text-xs text-slate-700 dark:text-slate-300"></p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-amber-500/35 bg-amber-500/10 dark:bg-amber-950/30 space-y-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">Top 10% (90th %ile)</span>
+          <div id="cu-m90-age" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">—</div>
+          <p id="cu-m90-sub" class="text-xs text-slate-700 dark:text-slate-300"></p>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Trajectory Chart -->
+      <div class="p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/70 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <span class="text-slate-900 dark:text-white">Your Projected Net Worth vs. Moving US Age Curves (Constant 2025 USD)</span>
+          <div class="flex items-center gap-3 text-[11px]">
+            <span class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400"><span class="w-3 h-0.5 bg-emerald-500 inline-block"></span> You</span>
+            <span class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400"><span class="w-3 h-0.5 bg-slate-500 inline-block border-t border-dashed border-slate-500"></span> Median</span>
+            <span class="inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-400"><span class="w-3 h-0.5 bg-amber-500 inline-block"></span> Top 10%*</span>
+          </div>
+        </div>
+        <div id="cu-chart-wrap" class="w-full overflow-hidden">
+          <svg id="cu-svg" viewBox="0 0 720 280" class="w-full h-auto" role="img" aria-label="Projected net worth trajectory versus US median and top 10 percent age curves"></svg>
+        </div>
+        <p id="cu-verdict" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed pt-1"></p>
+      </div>
+
+      <ShareResultCard
+        idPrefix="cu"
+        countryLabel="US Catch-Up Plan"
+        sourceLabel="Source: US Federal Reserve 2025 SCF (Table 2, in 2025 USD)"
+        buttonText="Save Catch-Up Scorecard (PNG)"
+      />
+    </section>
+
+    <!-- FAQ -->
+    <section class="max-w-3xl mx-auto space-y-3">
+      <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white text-center mb-4">Frequently Asked Questions</h2>
+      {faqSchema.mainEntity.map((faq) => (
+        <details class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 cursor-pointer group">
+          <summary class="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex justify-between items-center list-none">
+            <span>{faq.name}</span>
+            <span class="text-slate-500 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-3 leading-relaxed">{faq.acceptedAnswer.text}</p>
+        </details>
+      ))}
+    </section>
+
+    <DataSourcesBox
+      methodology="Median benchmarks (50th percentile) are taken from Table 2 of the US Federal Reserve 2025 Survey of Consumer Finances (released October 2026, constant 2025 USD) and linearly interpolated across single ages to prevent sudden cliff jumps. Top 25% (75th) and Top 10% (90th) curves are derived distribution estimates. Compounding assumes monthly contributions at the chosen real annual return."
+      lastVerified="December 2026"
+      sources={[
+        { label: "US Federal Reserve SCF", dataset: "2025 Survey of Consumer Finances, Table 2 (Oct 2026)", url: "https://www.federalreserve.gov/econres/scfindex.htm" },
+        { label: "Global 5-Country Study", dataset: "Compare your net worth across US, CA, UK, AU & NZ", url: "https://getnetworthcalculator.com/global-net-worth-comparison" }
+      ]}
+    />
+
+    <div class="max-w-3xl mx-auto">
+      <AuthorBio />
+    </div>
+  </main>
+</Layout>
+
+<script is:inline>
+  (function() {
+    // Anchored at official 2025 Fed SCF Table 2 medians; 75th/90th are derived reference curves.
+    const ANCHORS = [
+      { age: 25, p50: 18000,  p75: 90000,   p90: 210000  },
+      { age: 30, p50: 33000,  p75: 145000,  p90: 340000  },
+      { age: 40, p50: 155600, p75: 410000,  p90: 980000  },
+      { age: 50, p50: 253700, p75: 780000,  p90: 1950000 },
+      { age: 60, p50: 411900, p75: 1150000, p90: 2800000 },
+      { age: 70, p50: 431300, p75: 1380000, p90: 3400000 },
+      { age: 80, p50: 504900, p75: 1100000, p90: 2900000 }
+    ];
+
+    function interp(age, key) {
+      if (age <= ANCHORS[0].age) return ANCHORS[0][key];
+      if (age >= ANCHORS[ANCHORS.length - 1].age) return ANCHORS[ANCHORS.length - 1][key];
+      for (let i = 1; i < ANCHORS.length; i++) {
+        if (age <= ANCHORS[i].age) {
+          const a = ANCHORS[i - 1], b = ANCHORS[i];
+          const t = (age - a.age) / (b.age - a.age);
+          return a[key] + t * (b[key] - a[key]);
+        }
+      }
+      return ANCHORS[0][key];
+    }
+
+    function fmt(v) {
+      const abs = Math.abs(v);
+      const s = v < 0 ? '-' : '';
+      if (abs >= 1e6) return `${s}$${(abs / 1e6).toFixed(2).replace(/\.00$/, '')}M`;
+      if (abs >= 1e3) return `${s}$${Math.round(abs / 1000).toLocaleString()}K`;
+      return `${s}$${Math.round(abs).toLocaleString()}`;
+    }
+
+    const ageEl = document.getElementById('cu-age');
+    const nwEl = document.getElementById('cu-nw');
+    const saveEl = document.getElementById('cu-save');
+    const rateEl = document.getElementById('cu-rate');
+    const svgEl = document.getElementById('cu-svg');
+    const verdictEl = document.getElementById('cu-verdict');
+
+    const m50Age = document.getElementById('cu-m50-age');
+    const m50Sub = document.getElementById('cu-m50-sub');
+    const m75Age = document.getElementById('cu-m75-age');
+    const m75Sub = document.getElementById('cu-m75-sub');
+    const m90Age = document.getElementById('cu-m90-age');
+    const m90Sub = document.getElementById('cu-m90-sub');
+
+    let lastCU = { age: 31, nw: 45000, hit50: null, pctNow: 52 };
+
+    function render() {
+      const startAge = Math.max(18, Math.min(75, parseInt(ageEl.value, 10) || 31));
+      const startNw = parseFloat(nwEl.value) || 0;
+      const monthly = Math.max(0, parseFloat(saveEl.value) || 0);
+      const rAnnual = parseFloat(rateEl.value) || 0.06;
+      const rMonth = rAnnual / 12;
+      const endAge = Math.max(startAge + 10, 75);
+      const curYear = new Date().getFullYear();
+
+      const pts = [];
+      let bal = startNw;
+      let hit50 = null, hit75 = null, hit90 = null;
+
+      for (let a = startAge; a <= endAge; a++) {
+        const p50 = interp(a, 'p50');
+        const p75 = interp(a, 'p75');
+        const p90 = interp(a, 'p90');
+        pts.push({ age: a, you: bal, p50, p75, p90 });
+        if (hit50 === null && bal >= p50) hit50 = { age: a, val: bal, yr: curYear + (a - startAge) };
+        if (hit75 === null && bal >= p75) hit75 = { age: a, val: bal, yr: curYear + (a - startAge) };
+        if (hit90 === null && bal >= p90) hit90 = { age: a, val: bal, yr: curYear + (a - startAge) };
+        for (let m = 0; m < 12; m++) bal = bal * (1 + rMonth) + monthly;
+      }
+
+      const paintCard = (hit, ageNode, subNode, label) => {
+        if (!hit) {
+          ageNode.textContent = 'After 75';
+          subNode.textContent = `Try increasing monthly savings to catch ${label} earlier.`;
+        } else if (hit.age === startAge) {
+          ageNode.textContent = 'Already Ahead!';
+          subNode.textContent = `Above ${label} benchmark (${fmt(interp(startAge, label === 'Median' ? 'p50' : label === 'Top 25%' ? 'p75' : 'p90'))}) right now.`;
+        } else {
+          const yrs = hit.age - startAge;
+          ageNode.textContent = `Age ${hit.age} (${hit.yr})`;
+          subNode.textContent = `In ${yrs} yr${yrs === 1 ? '' : 's'} at ~${fmt(hit.val)} (2025 USD).`;
+        }
+      };
+
+      paintCard(hit50, m50Age, m50Sub, 'Median');
+      paintCard(hit75, m75Age, m75Sub, 'Top 25%');
+      paintCard(hit90, m90Age, m90Sub, 'Top 10%');
+
+      // SVG Chart
+      const W = 720, H = 280, PL = 62, PR = 18, PT = 18, PB = 34;
+      const maxY = Math.max(...pts.map(p => Math.max(p.you, p.p90 * 1.05)), 100000);
+      const minY = Math.min(0, ...pts.map(p => p.you));
+      const spanY = Math.max(1, maxY - minY);
+      const xAt = (age) => PL + ((age - startAge) / (endAge - startAge)) * (W - PL - PR);
+      const yAt = (val) => PT + (1 - (val - minY) / spanY) * (H - PT - PB);
+
+      const pathFor = (key) => pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xAt(p.age).toFixed(1)},${yAt(p[key]).toFixed(1)}`).join(' ');
+
+      const gridTicks = 4;
+      let gridSvg = '';
+      for (let i = 0; i <= gridTicks; i++) {
+        const val = minY + (spanY * i) / gridTicks;
+        const y = yAt(val).toFixed(1);
+        gridSvg += `<line x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" />`;
+        gridSvg += `<text x="${PL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" fill="currentColor" fill-opacity="0.65" font-size="10" font-weight="600">${fmt(val)}</text>`;
+      }
+
+      const xStep = endAge - startAge > 30 ? 10 : 5;
+      let xSvg = '';
+      for (let a = startAge; a <= endAge; a += xStep) {
+        xSvg += `<text x="${xAt(a).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-size="10" font-weight="600">${a}</text>`;
+      }
+
+      const markerSvg = (hit, col, tag) => {
+        if (!hit || hit.age === startAge) return '';
+        const cx = xAt(hit.age).toFixed(1);
+        const cy = yAt(hit.val).toFixed(1);
+        return `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${col}" stroke="#ffffff" stroke-width="2" />` +
+               `<text x="${cx}" y="${Math.max(12, parseFloat(cy) - 10).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="10" font-weight="800">${tag} @ ${hit.age}</text>`;
+      };
+
+      svgEl.innerHTML =
+        gridSvg + xSvg +
+        `<path d="${pathFor('p90')}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.9" />` +
+        `<path d="${pathFor('p50')}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" />` +
+        `<path d="${pathFor('you')}" fill="none" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />` +
+        markerSvg(hit50, '#10b981', '50th') +
+        markerSvg(hit90, '#f59e0b', 'Top 10%');
+
+      const cur50 = interp(startAge, 'p50');
+      const cur90 = interp(startAge, 'p90');
+      let pctNow = startNw >= cur90 ? 92 : startNw >= cur50 ? Math.round(50 + ((startNw - cur50) / (cur90 - cur50)) * 40) : Math.max(5, Math.round((Math.max(0, startNw) / cur50) * 50));
+      lastCU = { age: startAge, nw: startNw, hit50, pctNow, cur50 };
+
+      verdictEl.innerHTML = hit50 && hit50.age > startAge
+        ? `At <strong>${fmt(monthly)}/mo</strong> and <strong>${Math.round(rAnnual * 100)}% real return</strong>, you overtake the moving US median at <strong>age ${hit50.age} (${hit50.yr})</strong>. Boosting monthly savings by just $250 compounds significantly earlier.`
+        : startNw >= cur50
+        ? `You're already <strong>ahead of the US median (${fmt(cur50)})</strong> for age ${startAge}! ${hit90 && hit90.age > startAge ? `Keep going to cross the Top 10% curve at <strong>age ${hit90.age}</strong>.` : 'Keep compounding to preserve Top 10% standing.'}`
+        : `At this savings pace, catching the rising age-adjusted median takes beyond age 75. Raising monthly contributions or lowering debt interest bends the green curve steeply upward.`;
+    }
+
+    document.querySelectorAll('.cu-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ageEl.value = btn.getAttribute('data-age');
+        nwEl.value = btn.getAttribute('data-nw');
+        saveEl.value = btn.getAttribute('data-save');
+        render();
+      });
+    });
+
+    [ageEl, nwEl, saveEl, rateEl].forEach((el) => el?.addEventListener('input', render));
+
+    document.getElementById('cu-share-png-btn')?.addEventListener('click', () => {
+      if (typeof window.renderWealthScorecard !== 'function') return;
+      window.renderWealthScorecard({
+        country: 'US Catch-Up',
+        ageText: `Age ${lastCU.age}`,
+        netWorthText: fmt(lastCU.nw),
+        percentile: lastCU.pctNow,
+        topText: lastCU.hit50 ? (lastCU.hit50.age === lastCU.age ? 'Ahead Now' : `Median @ ${lastCU.hit50.age}`) : 'Catch-Up Plan',
+        medianText: fmt(lastCU.cur50),
+        sourceText: 'Source: US Federal Reserve 2025 SCF (Table 2, in 2025 USD)',
+        filename: `catch-up-net-worth-plan-age-${lastCU.age}.png`
+      });
+    });
+
+    document.getElementById('cu-copy-link-btn')?.addEventListener('click', () => {
+      const lbl = document.getElementById('cu-copy-link-label');
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        if (lbl) { lbl.textContent = 'Copied!'; setTimeout(() => { lbl.textContent = 'Copy Link'; }, 2000); }
+      }).catch(() => {});
+    });
+
+    render();
+  })();
+</script>

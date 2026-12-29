@@ -1,13 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import WealthBooks from '../components/WealthBooks.astro';
+import ShareResultCard from '../components/ShareResultCard.astro';
+import DataSourcesBox from '../components/DataSourcesBox.astro';
 
 const webAppSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "India Net Worth Calculator by Age | RBI & SEBI Wealth Percentile",
+  "name": "India Net Worth Calculator by Age | Estimated Household Benchmarks",
   "url": "https://getnetworthcalculator.com/net-worth-by-age-india",
-  "description": "Calculate your exact net worth percentile in India by age benchmarked against RBI & SEBI Household Wealth datasets. Free, private & anonymous.",
+  "description": "Calculate your estimated net worth percentile in India by age in ₹ Lakhs and Crores using transparent, derived household wealth benchmarks. Free, private & anonymous.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "All",
   "offers": {
@@ -26,7 +28,7 @@ const faqSchema = {
       "name": "What is the average net worth by age in India?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "According to RBI & SEBI household wealth survey estimates, median net worth by age in India is approximately: Under 35 (₹5 Lakhs); 35-44 (₹22 Lakhs); 45-54 (₹45 Lakhs); 55-64 (₹75 Lakhs); 65+ (₹85 Lakhs). Figures include residential property, physical gold/silver, EPF/PPF savings, and equity/mutual fund investments."
+        "text": "Using derived household wealth reference estimates calibrated to public RBI Household Finance / AIDIS asset-mix context (note: SEBI does not publish official age-bracket net worth tables), typical illustrative benchmarks are: Under 35 (~₹5 Lakhs); 35–44 (~₹22 Lakhs); 45–54 (~₹45 Lakhs); 55–64 (~₹75 Lakhs); 65+ (~₹85 Lakhs). Actual urban Tier-1 vs rural figures vary sharply."
       }
     },
     {
@@ -56,9 +58,9 @@ const faqSchema = {
 
 	<main class="max-w-4xl mx-auto px-6 py-10 md:py-16">
 		<header class="text-center mb-12 space-y-4">
-			<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-600 dark:text-orange-400 text-xs font-semibold">
+			<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-800 dark:text-orange-300 text-xs font-bold">
 				<span class="w-1.5 h-1.5 rounded-full bg-orange-500" aria-hidden="true"></span>
-				🇮🇳 Powered by RBI &amp; SEBI Household Finance Benchmarks
+				<span>🇮🇳 Estimated India Household Benchmarks (₹ Lakhs &amp; Crores)</span>
 			</div>
 
 			<h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -76,7 +78,7 @@ const faqSchema = {
 			</div>
 			<h2 class="text-lg font-bold text-slate-900 dark:text-white">What is the Average Net Worth by Age in India?</h2>
 			<p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-				According to RBI &amp; SEBI household wealth benchmarks, median net worth by age group in India is: <strong>Under 35 (₹5 Lakhs)</strong>, <strong>35–44 (₹22 Lakhs)</strong>, <strong>45–54 (₹45 Lakhs)</strong>, <strong>55–64 (₹75 Lakhs)</strong>, and <strong>65+ (₹85 Lakhs)</strong>. Top 1% wealth threshold for age 30 is <strong>₹2.5 Crores</strong>.
+				Estimated illustrative reference medians by age group in India (derived educational benchmarks — <strong>not</strong> official SEBI tables): <strong>Under 35 (~₹5 Lakhs)</strong>, <strong>35–44 (~₹22 Lakhs)</strong>, <strong>45–54 (~₹45 Lakhs)</strong>, <strong>55–64 (~₹75 Lakhs)</strong>, and <strong>65+ (~₹85 Lakhs)</strong>. Urban Tier-1 professionals often sit far above national averages.
 			</p>
 		</div>
 
@@ -180,6 +182,14 @@ const faqSchema = {
 					</div>
 				</div>
 
+				<!-- Shareable PNG Scorecard -->
+				<ShareResultCard
+					idPrefix="in"
+					countryLabel="India (Est.)"
+					sourceLabel="Derived Educational Benchmarks (₹ Lakhs/Cr — Not Official SEBI)"
+					buttonText="Save India Scorecard (PNG)"
+				/>
+
 				<!-- Subtle Support Link -->
 				<div class="pt-2 text-center">
 					<a href="/support" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
@@ -198,7 +208,7 @@ const faqSchema = {
 					Wealth accumulation in India follows distinct economic drivers compared to Western nations. While US and European household balance sheets are heavily anchored in stock market indexes (401k/S&amp;P 500) and pension funds, Indian household wealth is predominantly stored in <strong>physical gold, residential real estate equity, Employee Provident Fund (EPF / PPF) debt instruments, and equity mutual funds (SIPs)</strong>.
 				</p>
 				<p>
-					According to data compiled from Reserve Bank of India (RBI) Household Finance Reports and SEBI wealth distribution surveys, urban Indian households show an accelerating transition toward financial assets. For individuals under age 35, median net worth sits at <strong>₹5 Lakhs</strong>, expanding to <strong>₹22 Lakhs</strong> for the 35–44 age bracket, and reaching <strong>₹75 Lakhs</strong> for pre-retirees aged 55–64.
+					Public Reserve Bank of India (RBI) Household Finance Committee and AIDIS surveys consistently show that Indian households hold a large share of wealth in physical assets alongside growing financial participation. Because neither RBI nor SEBI publishes official annual age-bracket median net worth tables matching the US Fed SCF, the age benchmarks on this calculator are <strong>transparently labeled derived reference estimates</strong> for educational planning: Under 35 (~<strong>₹5 Lakhs</strong>), 35–44 (~<strong>₹22 Lakhs</strong>), 45–54 (~<strong>₹45 Lakhs</strong>), and 55–64 (~<strong>₹75 Lakhs</strong>).
 				</p>
 			</section>
 
@@ -282,6 +292,16 @@ const faqSchema = {
 			</div>
 		</section>
 
+		<DataSourcesBox
+			title="Transparency Note & Reference Sources"
+			methodology="Unlike the US Federal Reserve (SCF), Statistics Canada (SFS), or Stats NZ, India does not currently publish an official annual net-worth-by-age percentile table. The ₹ Lakh / Crore thresholds on this page are derived educational reference benchmarks reflecting public macro context (high real estate & gold share, growing EPF/SIP ownership). Always compare urban Tier-1 vs national context separately."
+			lastVerified="December 2026"
+			sources={[
+				{ label: "RBI Publications", dataset: "Reserve Bank of India — Household Finance & Macro Reports", url: "https://www.rbi.org.in/Scripts/Publications.aspx" },
+				{ label: "Global 5-Country Study", dataset: "Compare verified official central bank medians (US, CA, UK, AU, NZ)", url: "https://getnetworthcalculator.com/global-net-worth-comparison" }
+			]}
+		/>
+
 		<!-- Curated Wealth Literacy Books (Amazon.in Associates) -->
 		<WealthBooks region="IN" />
 	</main>
@@ -356,8 +376,32 @@ const faqSchema = {
 			if (curveMarkerText) curveMarkerText.textContent = `You are at ${p}%`;
 
 			percentileBadge.textContent = `Top ${topPercent <= 1 ? '1%' : topPercent + '%'} in India`;
-			comparisonSummary.innerHTML = `At age <span class="text-slate-900 dark:text-white font-semibold">${age}</span> with <span class="text-orange-600 dark:text-orange-400 font-semibold">${formatINR(nw)}</span> net worth, you have more wealth than <span class="text-orange-600 dark:text-orange-400 font-semibold">${p}%</span> of Indians in your age group.`;
+			comparisonSummary.innerHTML = `At age <span class="text-slate-900 dark:text-white font-semibold">${age}</span> with <span class="text-orange-700 dark:text-orange-400 font-semibold">${formatINR(nw)}</span> net worth, you sit ahead of an estimated <span class="text-orange-700 dark:text-orange-400 font-semibold">${p}%</span> of peers in your age group.`;
+			window.__lastIndia = { age, nw, p, median: b.p50 };
 		}
+
+		document.getElementById('in-share-png-btn')?.addEventListener('click', () => {
+			if (typeof window.renderWealthScorecard !== 'function' || !window.__lastIndia) return;
+			const s = window.__lastIndia;
+			const top = Math.max(1, 100 - s.p);
+			window.renderWealthScorecard({
+				country: 'India (Est.)',
+				ageText: `Age ${s.age}`,
+				netWorthText: formatINR(s.nw),
+				percentile: s.p,
+				topText: s.p >= 50 ? `Top ${top}%` : `${s.p}th %ile`,
+				medianText: formatINR(s.median),
+				sourceText: 'Estimated educational benchmarks (₹) — not official SEBI tables',
+				filename: `india-net-worth-scorecard-age-${s.age}.png`
+			});
+		});
+
+		document.getElementById('in-copy-link-btn')?.addEventListener('click', () => {
+			const lbl = document.getElementById('in-copy-link-label');
+			navigator.clipboard.writeText(window.location.href).then(() => {
+				if (lbl) { lbl.textContent = 'Copied!'; setTimeout(() => { lbl.textContent = 'Copy Link'; }, 2000); }
+			}).catch(() => {});
+		});
 
 		ageInput.addEventListener('input', updateCalculator);
 		nwNumberInput.addEventListener('input', (e) => {

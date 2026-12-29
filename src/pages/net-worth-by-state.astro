@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import allStates from '../data/statesData.json';
+import DataSourcesBox from '../components/DataSourcesBox.astro';
 
 const title = "Net Worth by State USA (2026): Median & Top 10% Wealth in All 50 States";
 const description = "What is the average net worth by state in the US? Compare median household wealth, top 10% thresholds, and cost of living in all 50 states [2026 Data].";
@@ -38,7 +39,7 @@ const faqSchema = {
       "name": "What is the average national US household net worth?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The national median US household net worth according to the Federal Reserve Survey of Consumer Finances is approximately $192,700, while the average is distorted upward to $1,063,700 by ultra-high-net-worth billionaires."
+        "text": "The national median US family net worth according to the 2025 Federal Reserve Survey of Consumer Finances (Table 2, released October 2026) is $215,900, while the mean average is skewed upward to $1,241,500 by high-wealth households."
       }
     }
   ]
@@ -66,12 +67,12 @@ const faqSchema = {
     </header>
 
     <!-- Snippet Bait Quick Answer -->
-    <div class="bg-gradient-to-r from-emerald-950/20 to-slate-900/40 border-2 border-emerald-500/40 rounded-2xl p-6 md:p-8 mb-12 shadow-lg">
-      <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">⚡ State Wealth Summary (US Census & Fed Data)</div>
-      <p class="text-sm md:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-        • <strong>Highest Net Worth States:</strong> Massachusetts ($395k median), California ($380k median), Washington ($340k median)<br />
-        • <strong>National US Median:</strong> $192,700<br />
-        • <strong>Key Wealth Driver:</strong> Primary residence home equity accounts for 45% to 65% of total household net worth in coastal states, while low-tax states emphasize liquid investment accounts.
+    <div class="bg-emerald-500/10 dark:bg-emerald-950/30 border border-emerald-500/35 rounded-2xl p-6 md:p-8 mb-12 shadow-sm">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-2">⚡ State Wealth Summary (2025 Fed SCF + State Estimates)</div>
+      <p class="text-sm md:text-base text-slate-800 dark:text-slate-200 leading-relaxed">
+        • <strong>Highest Estimated States:</strong> Massachusetts ($395k median), California ($380k median), Washington ($340k median)<br />
+        • <strong>Official US National Median (2025 Fed SCF):</strong> <strong>$215,900</strong> (Mean: $1,241,500)<br />
+        • <strong>Key Wealth Driver:</strong> Primary residence equity accounts for a large share of total household net worth in coastal states, while lower-tax states often emphasize liquid investment accounts.
       </p>
     </div>
 
@@ -118,61 +119,53 @@ const faqSchema = {
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {allStates.map((s) => (
-          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 shadow-sm space-y-2">
-            <div class="flex items-center justify-between">
-              <a href={`/state/${s.id}`} class="font-bold text-sm text-slate-900 dark:text-white hover:text-emerald-500 transition-colors">
+          <a href={`/state/${s.id}`} class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 hover:border-emerald-500/50 shadow-sm flex items-center justify-between gap-2 transition-all group">
+            <div>
+              <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors block">
                 {s.name}
-              </a>
-              <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">${s.median.toLocaleString()}</span>
+              </span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                {s.col > 0 ? `COL +${s.col}%` : s.col < 0 ? `COL ${s.col}%` : 'COL avg'}
+              </span>
             </div>
-            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
-              <a href={`/net-worth-at-under-35-in-${s.id}`} class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-500/20 hover:text-emerald-400 transition-colors">
-                Under 35
-              </a>
-              <a href={`/net-worth-at-35-to-44-in-${s.id}`} class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-500/20 hover:text-emerald-400 transition-colors">
-                35–44
-              </a>
-              <a href={`/net-worth-at-45-to-54-in-${s.id}`} class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-500/20 hover:text-emerald-400 transition-colors">
-                45–54
-              </a>
-              <a href={`/net-worth-at-55-to-64-in-${s.id}`} class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-500/20 hover:text-emerald-400 transition-colors">
-                55–64
-              </a>
+            <div class="text-right tabular-nums">
+              <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 block">${s.median.toLocaleString()}</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400">Guide →</span>
             </div>
-          </div>
+          </a>
         ))}
       </div>
     </section>
 
     <!-- Deep Geographic Wealth Dynamics Guide -->
-    <article class="bg-slate-900/40 border border-slate-800 rounded-3xl p-6 md:p-8 space-y-6 text-slate-300 text-sm leading-relaxed mb-12">
-      <h2 class="text-2xl font-bold text-white">Geographic Wealth Disparities: Understanding Cost of Living vs. Real Net Worth</h2>
+    <article class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 space-y-6 text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-12 shadow-sm">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Geographic Wealth Disparities: Understanding Cost of Living vs. Real Net Worth</h2>
       
       <p>
         Evaluating your personal net worth without considering local geographic purchasing power can be deceptive. A net worth of <strong>$500,000</strong> in high-cost states like California, New York, or Massachusetts represents an entirely different standard of living compared to holding $500,000 in low-cost, zero-income-tax states like Texas, Florida, or Tennessee.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
-          <h3 class="font-bold text-white text-base">The Real Estate Amortization Effect</h3>
-          <p class="text-xs text-slate-400">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">The Real Estate Amortization Effect</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
             In states with median home prices exceeding $750,000, homeowners automatically build large balance sheet equity through fixed-rate mortgage paydown and structural housing appreciation. However, this equity is illiquid unless accessed via home equity loans or downsizing.
           </p>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
-          <h3 class="font-bold text-white text-base">State Tax Policy & Liquid Compounding</h3>
-          <p class="text-xs text-slate-400">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2">
+          <h3 class="font-bold text-slate-900 dark:text-white text-base">State Tax Policy &amp; Liquid Compounding</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
             States without individual income taxes (Texas, Florida, Washington, Nevada, Tennessee) allow high earners to retain a larger percentage of gross income, accelerating liquid contributions into taxable brokerage accounts and retirement vehicles.
           </p>
         </div>
       </div>
 
-      <h3 class="text-lg font-bold text-white pt-2">How to Calibrate Your State Benchmark</h3>
-      <ul class="list-disc pl-5 space-y-2 text-xs text-slate-300">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white pt-2">How to Calibrate Your State Benchmark</h3>
+      <ul class="list-disc pl-5 space-y-2 text-xs text-slate-700 dark:text-slate-300">
         <li><strong>Separate Liquid from Illiquid Assets:</strong> Calculate your liquid investment portfolio independently from primary residence value to determine genuine retirement readiness.</li>
         <li><strong>Factor Local Tax Drag:</strong> Take into account property taxes, state income taxes, and sales taxes when planning annual withdrawal rates in retirement.</li>
-        <li><strong>Explore State-by-State Breakdown:</strong> Use our individual state pages to see how your specific age cohort stacks up within your home state.</li>
+        <li><strong>Explore State-by-State Breakdown:</strong> Use our individual state pages to see how your state stacks up against the national <strong>$215,900</strong> Federal Reserve median.</li>
       </ul>
     </article>
 
@@ -201,6 +194,15 @@ const faqSchema = {
         </details>
       </div>
     </section>
+
+    <DataSourcesBox
+      methodology="National US median ($215,900) and mean ($1,241,500) come from Table 2 of the Federal Reserve's 2025 Survey of Consumer Finances (released October 2026). Individual state median and Top 10% values are derived estimates scaled by housing/cost-of-living differentials because the Federal Reserve SCF does not publish state-level microdata."
+      lastVerified="December 2026"
+      sources={[
+        { label: "US Federal Reserve SCF", dataset: "2025 Survey of Consumer Finances, Table 2 (National baseline)", url: "https://www.federalreserve.gov/econres/scfindex.htm" },
+        { label: "US Census Bureau", dataset: "Wealth & Asset Ownership Overview", url: "https://www.census.gov/topics/income-poverty/wealth.html" }
+      ]}
+    />
 
     <div class="text-center pt-4">
       <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-600 transition-all shadow-md">

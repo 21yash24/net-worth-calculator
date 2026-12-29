@@ -1,14 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import WealthBooks from '../components/WealthBooks.astro';
+import ShareResultCard from '../components/ShareResultCard.astro';
+import DataSourcesBox from '../components/DataSourcesBox.astro';
 
 const title = "Net Worth by Age in New Zealand (2026): Stats NZ Wealth Benchmarks [NZ$]";
-const description = "What is the average net worth by age in New Zealand? Explore official Stats NZ Household Economic Survey benchmarks, medians, and top 10% in NZD.";
+const description = "What is the average net worth by age in New Zealand? Explore official Stats NZ June 2024 Household Economic Survey benchmarks (household NZ$529K median + individual by age in NZD).";
 
 const nzSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Net Worth Percentile Calculator New Zealand (Stats NZ Data)",
+  "name": "Net Worth Percentile Calculator New Zealand (Stats NZ June 2024 Data)",
   "url": "https://getnetworthcalculator.com/net-worth-by-age-nz",
   "description": description,
   "applicationCategory": "FinanceApplication",
@@ -25,15 +27,15 @@ const faqSchema = {
       "name": "What is the average net worth by age in New Zealand?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "According to Statistics New Zealand (Stats NZ HES survey data): Under 35 median net worth is NZD $42,000; ages 35-44 is $215,000; ages 45-54 is $480,000; ages 55-64 is $720,000; and ages 65-74 is $640,000. Figures include KiwiSaver savings, residential property equity, and liquid funds."
+        "text": "According to Stats NZ Household Net Worth Statistics (year ended June 2024), overall household median net worth is NZ$529,000 (mean NZ$1,041,000, +33% vs NZ$399,000 in 2021). Stats NZ publishes age-bracket breakdowns on an individual basis (overall individual median NZ$136,000): 15–24: NZ$4,000 (mean NZ$18k); 25–34: NZ$47,000 (mean NZ$136k); 35–44: NZ$132,000 (mean NZ$321k); 45–54: NZ$314,000 (mean NZ$647k); 55–64: NZ$488,000 (mean NZ$866k); 65–74: NZ$538,000 (mean NZ$954k); 75+: NZ$590,000 (mean NZ$864k)."
       }
     },
     {
       "@type": "Question",
-      "name": "What net worth puts you in the top 1% in New Zealand?",
+      "name": "Why are NZ age-bracket numbers lower than the household median?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "To be in the top 1% (99th percentile) of net worth in New Zealand across all age groups, a household needs approximately NZD $4.2 Million. For ages 55-64, the top 1% threshold is around NZD $6.5 Million."
+        "text": "Stats NZ reports NZ$529,000 per household (combining partners and family assets) but publishes its age-bracket tables per individual (overall median NZ$136,000). Enter your personal individual share when using the age-bracket calculator below."
       }
     },
     {
@@ -41,15 +43,7 @@ const faqSchema = {
       "name": "Does New Zealand net worth include KiwiSaver and property equity?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Stats NZ calculates household net worth by summing all physical and financial assets (primary residence, KiwiSaver balances, investment property, shares, bank deposits) minus all liabilities (mortgages, personal loans, student loans)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a good net worth at age 30 in New Zealand?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "In New Zealand, a net worth of NZD $42,000 at age 30 puts you at the median (50th percentile). Reaching $120,000+ puts you in the top 25%, while $280,000+ places you in the top 10% for your age group."
+        "text": "Yes. Stats NZ includes residential property equity, KiwiSaver balances, investment properties, shares, and bank deposits minus all liabilities such as mortgages, student loans, and consumer debt."
       }
     }
   ]
@@ -60,207 +54,169 @@ const faqSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(nzSchema)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
 
-  <main class="px-4 py-12 max-w-4xl mx-auto space-y-12">
+  <main class="px-4 py-12 max-w-4xl mx-auto space-y-10">
 
-    <!-- Header -->
     <header class="text-center space-y-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-400 text-xs font-semibold">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-800 dark:text-teal-300 text-xs font-bold">
         <span>🇳🇿</span>
-        <span>Based on Statistics New Zealand (Stats NZ HES) Dataset</span>
+        <span>Official Stats NZ Release — Year Ended June 2024</span>
       </div>
-      <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
         Net Worth by Age in New Zealand
-        <span class="block text-emerald-600 dark:text-emerald-400 text-xl md:text-2xl mt-1 font-bold">Wealth Percentile Calculator (NZD $)</span>
+        <span class="block text-emerald-700 dark:text-emerald-400 text-xl md:text-2xl mt-1 font-bold">Wealth Percentile Calculator (NZD $)</span>
       </h1>
-      <p class="text-slate-700 dark:text-slate-400 text-base max-w-xl mx-auto leading-relaxed">
-        Enter your age and net worth in New Zealand dollars to see your exact percentile benchmark compared to Kiwi households — using real Stats NZ data.
+      <p class="text-slate-700 dark:text-slate-300 text-base max-w-xl mx-auto leading-relaxed">
+        Enter your <strong>individual</strong> net worth in NZD (incl. KiwiSaver &amp; your share of property equity) to benchmark against official <strong>Stats NZ June 2024</strong> data.
       </p>
     </header>
 
-    <!-- Google AI Overview Callout Box -->
+    <!-- Household vs Individual Callout -->
     <div class="p-6 rounded-3xl bg-emerald-500/10 dark:bg-emerald-950/30 border border-emerald-500/30 space-y-3">
-      <div class="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-        <span>⚡</span> <span>Quick Answer: Median Net Worth in New Zealand by Age (2026)</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">
+        <span>⚡ Quick Answer: Stats NZ June 2024 Net Worth</span>
+        <span class="font-mono text-[11px] text-slate-600 dark:text-slate-400">Household Median: NZ$529,000 (+33% vs 2021)</span>
       </div>
-      <h2 class="text-lg font-bold text-slate-900 dark:text-white">What is the Average Net Worth by Age in NZ?</h2>
-      <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-        According to Stats NZ Household Economic Survey data, median net worth by age is: <strong>Under 35 (NZD $42,000)</strong>, <strong>35–44 ($215,000)</strong>, <strong>45–54 ($480,000)</strong>, <strong>55–64 ($720,000)</strong>, and <strong>65–74 ($640,000)</strong>. Figures include KiwiSaver funds and home equity minus debts.
-      </p>
+      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-slate-950/60 border border-emerald-500/20">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">All Households</span>
+          <strong class="text-xl font-black text-slate-900 dark:text-white tabular-nums">NZ$529,000</strong>
+          <span class="block text-[11px] text-slate-600 dark:text-slate-400">Mean: NZ$1,041,000 (2021 median: NZ$399,000)</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-slate-950/60 border border-teal-500/25">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400">All Individuals (Age Basis)</span>
+          <strong class="text-xl font-black text-slate-900 dark:text-white tabular-nums">NZ$136,000</strong>
+          <span class="block text-[11px] text-slate-600 dark:text-slate-400">Official Stats NZ age-bracket tables measure individuals.</span>
+        </div>
+      </div>
     </div>
 
     <!-- Calculator Card -->
-    <div class="p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/40 shadow-xl space-y-6">
-
-      <!-- Age Input -->
+    <div class="p-6 md:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/40 shadow-xl space-y-6">
       <div>
         <div class="flex justify-between items-center mb-2">
           <label for="nz-age-slider" class="text-sm font-bold text-slate-900 dark:text-white">Your Age</label>
-          <span id="nz-age-display" class="text-sm font-bold text-emerald-700 dark:text-emerald-400">35 years old</span>
+          <span id="nz-age-display" class="text-sm font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">35 years old</span>
         </div>
         <input type="range" id="nz-age-slider" min="18" max="85" value="35" step="1"
           class="w-full h-2 rounded-full appearance-none accent-emerald-600 bg-slate-200 dark:bg-slate-800 cursor-pointer" />
-        <div class="flex justify-between text-xs text-slate-500 dark:text-slate-500 mt-1">
-          <span>18</span><span>85+</span>
-        </div>
+        <div class="flex justify-between text-xs text-slate-500 mt-1"><span>18</span><span>35</span><span>50</span><span>65</span><span>85+</span></div>
       </div>
 
-      <!-- Net Worth Input -->
       <div>
-        <label for="nz-networth-input" class="block text-sm font-bold text-slate-900 dark:text-white mb-2">Your Net Worth (NZD $)</label>
+        <label for="nz-networth-input" class="block text-sm font-bold text-slate-900 dark:text-white mb-2">Your Individual Net Worth (NZD)</label>
         <div class="relative">
-          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 font-bold text-sm">NZ$</span>
-          <input type="number" id="nz-networth-input" placeholder="215000" value="215000"
-            class="w-full pl-14 pr-4 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-semibold text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/50" />
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">NZ$</span>
+          <input type="number" id="nz-networth-input" placeholder="132000" value="132000"
+            class="w-full pl-14 pr-4 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-semibold text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/50 tabular-nums" />
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-500 mt-1.5">Total assets minus total liabilities. Include primary home equity, KiwiSaver, investments, savings.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Enter your <strong>personal share</strong> of assets (KiwiSaver, half of shared home equity, savings) minus personal share of debt.</p>
       </div>
 
-      <button id="nz-calculate-btn" class="w-full py-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-[0.98] text-white font-extrabold text-base transition-all tracking-wide shadow-lg shadow-emerald-900/30">
-        Calculate My NZ Percentile
+      <button id="nz-calculate-btn" type="button" class="w-full py-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-[0.98] text-white font-extrabold text-base transition-all shadow-lg cursor-pointer">
+        Calculate My NZ Individual Percentile
       </button>
 
       <!-- Result -->
-      <div id="nz-result-panel" class="hidden space-y-5">
+      <div id="nz-result-panel" class="space-y-5">
         <div class="h-px bg-slate-200 dark:bg-slate-800"></div>
         <div class="text-center space-y-2">
-          <p class="text-sm font-semibold text-slate-600 dark:text-slate-400">Your New Zealand Net Worth Percentile</p>
-          <div class="text-6xl font-black tracking-tighter" id="nz-percentile-display">—</div>
-          <p id="nz-result-summary" class="text-sm text-slate-700 dark:text-slate-400 leading-relaxed max-w-sm mx-auto"></p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Your Estimated NZ Individual Percentile (<span id="nz-bracket-label">35–44</span>)</p>
+          <div class="text-5xl md:text-6xl font-black tracking-tighter text-blue-600 dark:text-blue-400" id="nz-percentile-display">50th</div>
+          <p id="nz-result-summary" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed max-w-md mx-auto"></p>
         </div>
 
-        <!-- Benchmark Grid -->
-        <div>
-          <p class="text-xs font-bold text-slate-500 dark:text-slate-500 uppercase tracking-widest mb-3">🇳🇿 NZ Benchmarks for Your Age Group</p>
-          <div id="nz-benchmark-grid" class="grid grid-cols-2 gap-3"></div>
+        <!-- Bell Curve -->
+        <div class="p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-400">
+            <span>New Zealand Individual Wealth Distribution Curve</span>
+            <span id="nz-curve-label" class="text-emerald-700 dark:text-emerald-400">You are at ~50%</span>
+          </div>
+          <div class="relative w-full h-24">
+            <svg class="w-full h-full overflow-visible" viewBox="0 0 400 80" preserveAspectRatio="none" role="img" aria-label="NZ Wealth Distribution Curve">
+              <path d="M 0,75 Q 100,75 160,55 T 200,10 T 240,55 Q 300,75 400,75 L 400,80 L 0,80 Z" class="fill-teal-500/20" />
+              <path d="M 0,75 Q 100,75 160,55 T 200,10 T 240,55 Q 300,75 400,75" fill="none" stroke="#0d9488" stroke-width="2.8" />
+              <line x1="200" y1="10" x2="200" y2="76" stroke="currentColor" class="text-slate-400 dark:text-slate-600" stroke-dasharray="3 3" stroke-width="1.2" />
+              <circle id="nz-curve-dot" cx="200" cy="10" r="7" class="fill-teal-600 stroke-white dark:stroke-slate-950" stroke-width="2.5" />
+            </svg>
+          </div>
         </div>
+
+        <div id="nz-benchmark-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums"></div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+          *Median (50th) and Mean values are published directly by Stats NZ (June 2024 HES, individual basis). Est. Top 25% and Top 10% are derived educational benchmarks.
+        </p>
+
+        <ShareResultCard
+          idPrefix="nz"
+          countryLabel="New Zealand"
+          sourceLabel="Source: Stats NZ HES (June 2024, Individual NZD)"
+          buttonText="Save NZ Scorecard (PNG)"
+        />
       </div>
     </div>
 
-    <!-- Data Table Section -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Net Worth Distribution in New Zealand by Age</h2>
-      <p class="text-slate-700 dark:text-slate-400 leading-relaxed">
-        The Statistics New Zealand (Stats NZ) Household Economic Survey provides comprehensive measurements of Kiwi household wealth. Median net worth across all New Zealand households is approximately <strong class="text-slate-900 dark:text-white">NZD $340,000</strong>, though wealth varies significantly based on homeownership status and KiwiSaver accumulation.
-      </p>
+    <!-- Official Stats NZ Table -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Official Stats NZ June 2024 Individual Net Worth by Age</h2>
+        <a href="/global-net-worth-comparison" class="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline">Compare NZ vs US, CA, UK &amp; AU →</a>
+      </div>
 
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-        <table class="w-full text-sm">
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <table class="w-full text-xs sm:text-sm tabular-nums">
           <thead>
             <tr class="bg-emerald-800 text-white">
-              <th class="text-left px-4 py-3 font-bold">Age Group</th>
-              <th class="text-right px-4 py-3 font-bold">Median Net Worth</th>
-              <th class="text-right px-4 py-3 font-bold hidden sm:table-cell">Top 25%</th>
-              <th class="text-right px-4 py-3 font-bold hidden sm:table-cell">Top 10%</th>
-              <th class="text-right px-4 py-3 font-bold text-amber-300">Top 1%</th>
+              <th class="text-left px-4 py-3 font-bold">Age Group (Individual)</th>
+              <th class="text-right px-4 py-3 font-bold">Official Median</th>
+              <th class="text-right px-4 py-3 font-bold">Official Mean</th>
+              <th class="text-right px-4 py-3 font-bold hidden sm:table-cell">Est. Top 10%*</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">Under 25</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">NZ$15,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$45,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$110,000</td>
-              <td class="px-4 py-3 text-right text-amber-600 dark:text-amber-400 font-bold">NZ$450,000</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors bg-emerald-500/5">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">25–34 (Young Professionals)</td>
-              <td class="px-4 py-3 text-right text-emerald-600 dark:text-emerald-400 font-bold">NZ$68,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$185,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$390,000</td>
-              <td class="px-4 py-3 text-right text-amber-600 dark:text-amber-400 font-bold">NZ$1,250,000</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">35–44</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">NZ$215,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$540,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$1,100,000</td>
-              <td class="px-4 py-3 text-right text-amber-600 dark:text-amber-400 font-bold">NZ$3,100,000</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">45–54</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">NZ$480,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$1,050,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$2,100,000</td>
-              <td class="px-4 py-3 text-right text-amber-600 dark:text-amber-400 font-bold">NZ$5,200,000</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">55–64</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">NZ$720,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$1,550,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$3,200,000</td>
-              <td class="px-4 py-3 text-right text-amber-600 dark:text-amber-400 font-bold">NZ$6,800,000</td>
-            </tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-              <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">65–74</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300">NZ$640,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$1,350,000</td>
-              <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-300 hidden sm:table-cell">NZ$2,800,000</td>
-              <td class="px-4 py-3 text-right text-amber-600 dark:text-amber-400 font-bold">NZ$5,900,000</td>
-            </tr>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+            <tr><td class="px-4 py-3 font-bold text-slate-900 dark:text-white">15–24</td><td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">NZ$4,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400">NZ$18,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400 hidden sm:table-cell">NZ$45,000</td></tr>
+            <tr><td class="px-4 py-3 font-bold text-slate-900 dark:text-white">25–34</td><td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">NZ$47,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400">NZ$136,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400 hidden sm:table-cell">NZ$320,000</td></tr>
+            <tr><td class="px-4 py-3 font-bold text-slate-900 dark:text-white">35–44</td><td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">NZ$132,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400">NZ$321,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400 hidden sm:table-cell">NZ$760,000</td></tr>
+            <tr><td class="px-4 py-3 font-bold text-slate-900 dark:text-white">45–54</td><td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">NZ$314,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400">NZ$647,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400 hidden sm:table-cell">NZ$1,550,000</td></tr>
+            <tr><td class="px-4 py-3 font-bold text-slate-900 dark:text-white">55–64</td><td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">NZ$488,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400">NZ$866,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400 hidden sm:table-cell">NZ$2,100,000</td></tr>
+            <tr><td class="px-4 py-3 font-bold text-slate-900 dark:text-white">65–74</td><td class="px-4 py-3 text-right font-extrabold text-slate-900 dark:text-white">NZ$538,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400">NZ$954,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400 hidden sm:table-cell">NZ$2,300,000</td></tr>
+            <tr class="bg-emerald-500/5"><td class="px-4 py-3 font-bold text-slate-900 dark:text-white">75+ (Peak)</td><td class="px-4 py-3 text-right font-black text-emerald-700 dark:text-emerald-400">NZ$590,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400">NZ$864,000</td><td class="px-4 py-3 text-right text-slate-600 dark:text-slate-400 hidden sm:table-cell">NZ$2,150,000</td></tr>
+            <tr class="bg-teal-500/5"><td class="px-4 py-3 font-extrabold text-slate-900 dark:text-white">All Individuals</td><td class="px-4 py-3 text-right font-black text-teal-700 dark:text-teal-400">NZ$136,000</td><td class="px-4 py-3 text-right text-slate-500">—</td><td class="px-4 py-3 text-right text-slate-500 hidden sm:table-cell">—</td></tr>
           </tbody>
         </table>
       </div>
-
-      <!-- Specific Age 25-34 & KiwiSaver Insights -->
-      <div class="p-6 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 space-y-3">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <span>📊</span> <span>Statistics NZ Household Economic Survey (Age 25–34 Focus)</span>
-        </h3>
-        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-          For Kiwis aged <strong>25 to 34</strong>, median individual net worth is <strong>NZD $68,000</strong>. Key wealth drivers in this cohort include:
-        </p>
-        <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
-          <li><strong>Average KiwiSaver Balance:</strong> NZ$28,500 for age 25–34 contributors.</li>
-          <li><strong>Homeownership Impact:</strong> Kiwis in this age bracket with a first home have a median net worth of NZ$195,000, compared to NZ$32,000 for non-homeowners.</li>
-          <li><strong>Top 10% (90th Percentile) Threshold:</strong> Reaching <strong>NZD $390,000</strong> before turning 35 places you in the top decile of young New Zealanders.</li>
-        </ul>
-      </div>
     </section>
 
-    <!-- Related Calculators & Guides -->
-    <section class="space-y-4">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Compare Net Worth Across Countries</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a href="/net-worth-by-age-australia" class="group p-5 rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/40 hover:border-emerald-500/50 hover:shadow-lg transition-all">
-          <div class="text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wide mb-1">🇦🇺 Australia</div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">Australia Net Worth Calculator (AUD)</h3>
-          <p class="text-xs text-slate-700 dark:text-slate-400 mt-1">Benchmark against ABS Survey of Income &amp; Housing.</p>
-        </a>
-        <a href="/net-worth-by-age-canada" class="group p-5 rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/40 hover:border-emerald-500/50 hover:shadow-lg transition-all">
-          <div class="text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wide mb-1">🇨🇦 Canada</div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">Canada Net Worth Calculator (CAD)</h3>
-          <p class="text-xs text-slate-700 dark:text-slate-400 mt-1">Benchmark against Statistics Canada SFS data.</p>
-        </a>
-        <a href="/net-worth-by-age-uk" class="group p-5 rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/40 hover:border-emerald-500/50 hover:shadow-lg transition-all">
-          <div class="text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wide mb-1">🇬🇧 United Kingdom</div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">UK Net Worth Calculator (GBP)</h3>
-          <p class="text-xs text-slate-700 dark:text-slate-400 mt-1">Benchmark against ONS Wealth &amp; Assets Survey data.</p>
-        </a>
-        <a href="/net-worth-by-age-india" class="group p-5 rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/40 hover:border-emerald-500/50 hover:shadow-lg transition-all">
-          <div class="text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wide mb-1">🇮🇳 India</div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">India Net Worth Calculator (₹)</h3>
-          <p class="text-xs text-slate-700 dark:text-slate-400 mt-1">Benchmark in lakhs &amp; crores for Indian households.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- FAQ PAA Section -->
-    <section class="space-y-4">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">People Also Ask (PAA) — New Zealand Net Worth FAQs</h2>
-      {faqSchema.mainEntity.map(faq => (
-        <details class="p-5 rounded-xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/40 cursor-pointer group shadow-sm">
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">New Zealand Net Worth FAQs</h2>
+      {faqSchema.mainEntity.map((faq) => (
+        <details class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 cursor-pointer group">
           <summary class="text-base font-semibold text-slate-900 dark:text-white flex justify-between items-center list-none">
             <span>{faq.name}</span>
-            <span class="text-slate-500 dark:text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            <span class="text-slate-500 group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
           </summary>
-          <p class="text-slate-700 dark:text-slate-400 mt-3 text-sm leading-relaxed">{faq.acceptedAnswer.text}</p>
+          <p class="text-slate-700 dark:text-slate-300 mt-3 text-sm leading-relaxed">{faq.acceptedAnswer.text}</p>
         </details>
       ))}
     </section>
 
-    <!-- Curated Wealth Literacy Books (Amazon Associates) -->
-    <WealthBooks 
-      title="Global Wealth Bestsellers: Building Long-Term Freedom" 
+    <DataSourcesBox
+      methodology="All median and mean figures reflect Stats NZ's Household Net Worth Statistics for the year ended June 2024 (NZD). Overall household median is NZ$529,000 (mean NZ$1,041,000), while Stats NZ publishes official age-bracket medians and means on an individual basis. Non-median percentile cutoffs are derived reference estimates."
+      lastVerified="December 2026"
+      sources={[
+        { label: "Stats NZ (June 2024)", dataset: "Household Net Worth Statistics: Year ended June 2024", url: "https://www.stats.govt.nz/information-releases/household-net-worth-statistics-year-ended-june-2024/" }
+      ]}
+    />
+
+    <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+      <a href="/global-net-worth-comparison" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-300">🌐 5-Country Global Study</a>
+      <a href="/net-worth-by-age-australia" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">🇦🇺 Australia</a>
+      <a href="/net-worth-by-age-canada" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">🇨🇦 Canada</a>
+      <a href="/net-worth-by-age-uk" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">🇬🇧 UK</a>
+      <a href="/" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">🇺🇸 US</a>
+    </div>
+
+    <WealthBooks
+      title="Global Wealth Bestsellers: Building Long-Term Freedom"
       subtitle="Timeless personal finance and index investing guides for building passive assets and KiwiSaver growth."
     />
 
@@ -268,92 +224,119 @@ const faqSchema = {
 </Layout>
 
 <script is:inline>
+  // Official Stats NZ June 2024 individual medians & means (NZD). Est. top 25%/10% are derived.
   const nzBrackets = {
-    under_35: { p10: -4000, p25: 12000, p50: 42000, p75: 120000, p90: 280000, p99: 1200000 },
-    b35_44:   { p10: 5000,  p25: 65000, p50: 215000, p75: 540000, p90: 1100000, p99: 3800000 },
-    b45_54:   { p10: 25000, p25: 160000, p50: 480000, p75: 1050000, p90: 2100000, p99: 5500000 },
-    b55_64:   { p10: 45000, p25: 220000, p50: 720000, p75: 1550000, p90: 3200000, p99: 6500000 },
-    b65_plus: { p10: 35000, p25: 190000, p50: 640000, p75: 1350000, p90: 2800000, p99: 5800000 }
+    b15_24:   { label: '15–24', p10: 0,     p25: 1000,   p50: 4000,   mean: 18000,  p75: 16000,   p90: 45000,   p99: 180000  },
+    b25_34:   { label: '25–34', p10: 2000,  p25: 14000,  p50: 47000,  mean: 136000, p75: 140000,  p90: 320000,  p99: 950000  },
+    b35_44:   { label: '35–44', p10: 6000,  p25: 40000,  p50: 132000, mean: 321000, p75: 340000,  p90: 760000,  p99: 2100000 },
+    b45_54:   { label: '45–54', p10: 18000, p25: 105000, p50: 314000, mean: 647000, p75: 720000,  p90: 1550000, p99: 4200000 },
+    b55_64:   { label: '55–64', p10: 30000, p25: 175000, p50: 488000, mean: 866000, p75: 1050000, p90: 2100000, p99: 5500000 },
+    b65_74:   { label: '65–74', p10: 35000, p25: 200000, p50: 538000, mean: 954000, p75: 1150000, p90: 2300000, p99: 6000000 },
+    b75_plus: { label: '75+',   p10: 30000, p25: 210000, p50: 590000, mean: 864000, p75: 1120000, p90: 2150000, p99: 5600000 }
   };
 
   function getBracketNZ(age) {
-    if (age < 35) return { key: 'under_35', label: 'Under 35' };
-    if (age < 45) return { key: 'b35_44', label: '35–44' };
-    if (age < 55) return { key: 'b45_54', label: '45–54' };
-    if (age < 65) return { key: 'b55_64', label: '55–64' };
-    return { key: 'b65_plus', label: '65+' };
+    if (age < 25) return nzBrackets.b15_24;
+    if (age < 35) return nzBrackets.b25_34;
+    if (age < 45) return nzBrackets.b35_44;
+    if (age < 55) return nzBrackets.b45_54;
+    if (age < 65) return nzBrackets.b55_64;
+    if (age < 75) return nzBrackets.b65_74;
+    return nzBrackets.b75_plus;
   }
 
-  function estimatePercentileNZ(nw, brackets) {
-    const pts = [
-      [0, brackets.p10], [10, brackets.p10], [25, brackets.p25],
-      [50, brackets.p50], [75, brackets.p75], [90, brackets.p90],
-      [99, brackets.p99], [100, brackets.p99 * 3]
-    ];
+  function estimatePercentileNZ(nw, b) {
+    if (nw <= 0) return 5;
+    const pts = [[0,0],[10,b.p10],[25,b.p25],[50,b.p50],[75,b.p75],[90,b.p90],[99,b.p99],[100,b.p99*2.5]];
     for (let i = 1; i < pts.length; i++) {
       if (nw <= pts[i][1]) {
         const [p1, v1] = pts[i-1], [p2, v2] = pts[i];
-        if (v2 === v1) return p1;
-        return Math.round(p1 + (p2 - p1) * (nw - v1) / (v2 - v1));
+        return v2 === v1 ? p1 : Math.max(1, Math.min(99, Math.round(p1 + (p2 - p1) * (nw - v1) / (v2 - v1))));
       }
     }
     return 99;
   }
 
   function fmtNZ(n) {
-    if (Math.abs(n) >= 1e6) return 'NZ$' + (n/1e6).toFixed(1) + 'M';
-    if (Math.abs(n) >= 1e3) return 'NZ$' + Math.round(n/1000) + 'k';
-    return 'NZ$' + n.toLocaleString();
+    if (Math.abs(n) >= 1e6) return 'NZ$' + (n/1e6).toFixed(2).replace(/\.00$/, '') + 'M';
+    if (Math.abs(n) >= 1e3) return 'NZ$' + Math.round(n/1000).toLocaleString() + 'k';
+    return 'NZ$' + Math.round(n).toLocaleString();
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     const ageSlider = document.getElementById('nz-age-slider');
     const ageDisplay = document.getElementById('nz-age-display');
+    const bracketLabel = document.getElementById('nz-bracket-label');
     const nwInput = document.getElementById('nz-networth-input');
     const calcBtn = document.getElementById('nz-calculate-btn');
-    const resultPanel = document.getElementById('nz-result-panel');
     const percentileDisplay = document.getElementById('nz-percentile-display');
     const resultSummary = document.getElementById('nz-result-summary');
     const benchmarkGrid = document.getElementById('nz-benchmark-grid');
+    const curveDot = document.getElementById('nz-curve-dot');
+    const curveLabel = document.getElementById('nz-curve-label');
 
-    ageSlider?.addEventListener('input', () => {
-      ageDisplay.textContent = ageSlider.value + ' years old';
-    });
+    let lastNZ = { age: 35, nw: 132000, pct: 50, median: 132000 };
 
-    calcBtn?.addEventListener('click', () => {
-      const age = parseInt(ageSlider.value);
+    function render(scroll) {
+      const age = parseInt(ageSlider.value, 10) || 35;
       const nw = parseFloat(nwInput.value) || 0;
-      const bracket = getBracketNZ(age);
-      const b = nzBrackets[bracket.key];
+      const b = getBracketNZ(age);
       const pct = estimatePercentileNZ(nw, b);
+      lastNZ = { age, nw, pct, median: b.p50 };
 
-      let color = pct >= 90 ? '#059669' : pct >= 75 ? '#10b981' : pct >= 50 ? '#3b82f6' : pct >= 25 ? '#f59e0b' : '#ef4444';
-      percentileDisplay.textContent = pct + 'th';
-      percentileDisplay.style.color = color;
+      ageDisplay.textContent = age + ' years old';
+      bracketLabel.textContent = b.label;
+      percentileDisplay.textContent = pct >= 99 ? 'Top 1%' : pct + 'th';
+      percentileDisplay.style.color = pct >= 75 ? '#059669' : pct >= 50 ? '#2563eb' : '#d97706';
 
-      let msg = pct >= 99 ? 'You are in the top 1% of Kiwi wealth for your age. Exceptional.' :
-                pct >= 90 ? 'Top 10% in New Zealand for your age group. Financially very strong.' :
-                pct >= 75 ? 'Top 25% of Kiwis your age. Above average wealth.' :
-                pct >= 50 ? 'Above the median New Zealander for your age.' :
-                'Below the 50th percentile — earlier stages of wealth building.';
-      resultSummary.textContent = msg;
+      resultSummary.textContent =
+        pct >= 50
+          ? `At or above the official Stats NZ individual median (${fmtNZ(b.p50)}) for ages ${b.label}.`
+          : `Below the official individual median (${fmtNZ(b.p50)}) for ages ${b.label} — early accumulation phase.`;
 
-      const bmarks = [
-        { label: 'Bottom 25%', val: b.p25, pct: 25 },
-        { label: 'Median (50%)', val: b.p50, pct: 50 },
-        { label: 'Top 25%', val: b.p75, pct: 75 },
-        { label: 'Top 10%', val: b.p90, pct: 90 }
-      ];
-      benchmarkGrid.innerHTML = bmarks.map(bm => {
-        const isHighlighted = pct >= bm.pct;
-        return `<div class="p-3 rounded-xl border ${isHighlighted ? 'border-emerald-500/50 bg-emerald-50 dark:bg-emerald-900/10' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40'}">
-          <div class="text-xs font-bold ${isHighlighted ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-500'} uppercase tracking-wide">${bm.label}</div>
-          <div class="text-base font-black mt-0.5 text-slate-900 dark:text-white">${fmtNZ(bm.val)}</div>
-        </div>`;
-      }).join('');
+      const dotX = Math.max(12, Math.min(388, (pct / 100) * 400));
+      const dotY = 75 - 65 * Math.exp(-0.5 * Math.pow((dotX - 200) / 72, 2));
+      curveDot.setAttribute('cx', dotX.toFixed(1));
+      curveDot.setAttribute('cy', dotY.toFixed(1));
+      curveLabel.textContent = `You are at ~${pct}%`;
 
-      resultPanel.classList.remove('hidden');
-      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      benchmarkGrid.innerHTML = [
+        ['Official Median', b.p50, true],
+        ['Official Mean', b.mean, true],
+        ['Est. Top 25%*', b.p75, false],
+        ['Est. Top 10%*', b.p90, false]
+      ].map(([lbl, val, off]) =>
+        `<div class="p-3 rounded-xl border ${off ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40'}"><div class="text-[11px] font-bold ${off ? 'text-emerald-800 dark:text-emerald-300' : 'text-slate-500 dark:text-slate-400'} uppercase">${lbl}</div><div class="text-sm sm:text-base font-black mt-0.5 text-slate-900 dark:text-white">${fmtNZ(val)}</div></div>`
+      ).join('');
+
+      if (scroll) document.getElementById('nz-result-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('nz-share-png-btn')?.addEventListener('click', () => {
+      if (typeof window.renderWealthScorecard !== 'function') return;
+      const top = Math.max(1, 100 - lastNZ.pct);
+      window.renderWealthScorecard({
+        country: 'New Zealand',
+        ageText: `Age ${lastNZ.age}`,
+        netWorthText: fmtNZ(lastNZ.nw),
+        percentile: lastNZ.pct,
+        topText: lastNZ.pct >= 50 ? `Top ${top}%` : `${lastNZ.pct}th %ile`,
+        medianText: fmtNZ(lastNZ.median),
+        sourceText: 'Source: Stats NZ HES (June 2024, Individual NZD)',
+        filename: `nz-net-worth-scorecard-age-${lastNZ.age}.png`
+      });
     });
+
+    document.getElementById('nz-copy-link-btn')?.addEventListener('click', () => {
+      const lbl = document.getElementById('nz-copy-link-label');
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        if (lbl) { lbl.textContent = 'Copied!'; setTimeout(() => { lbl.textContent = 'Copy Link'; }, 2000); }
+      }).catch(() => {});
+    });
+
+    ageSlider?.addEventListener('input', () => render(false));
+    nwInput?.addEventListener('input', () => render(false));
+    calcBtn?.addEventListener('click', () => render(true));
+    render(false);
   });
 </script>
