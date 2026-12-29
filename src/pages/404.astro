@@ -2,8 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="404 - Page Not Found | Net Worth Calculator" description="The requested page could not be found. Return to Net Worth Calculator to explore wealth benchmarks by age, career, milestone, and state.">
-	<meta slot="head" name="robots" content="noindex, follow" />
+<Layout title="404 - Page Not Found | Net Worth Calculator" description="The requested page could not be found. Return to Net Worth Calculator to explore wealth benchmarks by age, career, milestone, and state." noindex={true}>
 	
 	<main class="max-w-3xl mx-auto px-6 py-16 text-center space-y-8">
 		<div class="w-20 h-20 bg-emerald-500/10 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
