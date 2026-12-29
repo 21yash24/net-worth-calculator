@@ -3,19 +3,19 @@ import '../styles/global.css';
 import languages from '../data/languages.json';
 import ProductCard from '../components/ProductCard.astro';
 import product from '../data/product.json';
-import FloatingTipPill from '../components/FloatingTipPill.astro';
-import TipJarCard from '../components/TipJarCard.astro';
 
 interface Props {
 	title?: string;
 	description?: string;
 	canonical?: string;
+	noindex?: boolean;
 }
 
 const { 
 	title = "Net Worth Calculator by Age (2026): Exact Percentile Benchmark [US Fed Data]", 
 	description = "Calculate your exact net worth percentile by age benchmarked against official US Federal Reserve Survey of Consumer Finances (SCF) data. 100% free, private & anonymous.",
-	canonical
+	canonical,
+	noindex = false
 } = Astro.props;
 
 const rawPath = Astro.url.pathname;
@@ -56,7 +56,7 @@ const breadcrumbSchema = {
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-		<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+		<meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
 		<meta name="author" content="Yash Jha — Founder & Lead Financial Modeler, GetNetWorth Analytics" />
 		<meta name="keywords" content="net worth calculator, net worth by age, wealth percentile calculator, federal reserve net worth, top 10 percent net worth, median net worth by age 2026, financial independence calculator" />
 		<meta name="theme-color" content="#020617" />
@@ -118,49 +118,32 @@ const breadcrumbSchema = {
 		<!-- Google Search Console Verification Meta Tag -->
 		<meta name="google-site-verification" content="AIK1SSTCIZNoGQQJT9_VXx635qK1qQtNGa3d06gvPeI" />
 
-		<!-- Google AdSense Account Verification Tag -->
-		<meta name="google-adsense-account" content="ca-pub-9007237469731115" />
-
-		<!-- Impact.com Affiliate Network Verification Meta Tag -->
-		<meta name="impact-site-verification" value="62655d7f-982b-4804-b268-dea4c2d02ce4" />
-
 		<!-- FlexOffers Affiliate Network Verification Meta Tag -->
 		<meta name="fo-verify" content="3c1634fe-2128-461a-81fa-0e19f9144435" />
 
-		<!-- Google tag (gtag.js) Google Analytics - Immediate Page Open Tracking -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-MD357K3PTD"></script>
+		<!-- Google Analytics (non-blocking: queues events inline, loads gtag.js after paint/idle or first interaction) -->
 		<script is:inline>
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
 			gtag('js', new Date());
 			gtag('config', 'G-MD357K3PTD');
-		</script>
-
-		<!-- High Performance Deferred AdSense (0 Blocking Time) -->
-		<script is:inline>
 			(function() {
-				let adLoaded = false;
-				function loadAdSense() {
-					if (adLoaded) return;
-					adLoaded = true;
-					window.removeEventListener('scroll', loadAdSense);
-					window.removeEventListener('mousemove', loadAdSense);
-					window.removeEventListener('touchstart', loadAdSense);
-					window.removeEventListener('keydown', loadAdSense);
-					window.removeEventListener('click', loadAdSense);
-
-					const ad = document.createElement('script');
-					ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9007237469731115';
-					ad.crossOrigin = 'anonymous';
-					ad.async = true;
-					document.head.appendChild(ad);
+				let loaded = false;
+				function loadGA() {
+					if (loaded) return;
+					loaded = true;
+					const s = document.createElement('script');
+					s.async = true;
+					s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MD357K3PTD';
+					document.head.appendChild(s);
 				}
-
-				window.addEventListener('scroll', loadAdSense, { passive: true, once: true });
-				window.addEventListener('mousemove', loadAdSense, { passive: true, once: true });
-				window.addEventListener('touchstart', loadAdSense, { passive: true, once: true });
-				window.addEventListener('keydown', loadAdSense, { passive: true, once: true });
-				window.addEventListener('click', loadAdSense, { passive: true, once: true });
+				['pointerdown', 'keydown', 'scroll'].forEach((evt) => {
+					window.addEventListener(evt, loadGA, { once: true, passive: true });
+				});
+				window.addEventListener('load', () => {
+					if ('requestIdleCallback' in window) requestIdleCallback(loadGA, { timeout: 2200 });
+					else setTimeout(loadGA, 1800);
+				}, { once: true });
 			})();
 		</script>
 
@@ -199,114 +182,10 @@ const breadcrumbSchema = {
 			}
 		</script>
 
-		<!-- Gumroad 1-Click Purchase Overlay (Zero-Friction Modal Checkout) -->
-		<script is:inline src="https://gumroad.com/js/gumroad.js"></script>
+		<!-- Gumroad 1-Click Purchase Overlay (deferred, non-blocking) -->
+		<script is:inline defer src="https://gumroad.com/js/gumroad.js"></script>
 	</head>
 	<body class="bg-slate-50 dark:bg-[#060a12] text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-400">
-		<!-- Top Financial Ticker Announcement Bar (Community Tip Jar & Free Vault Gift) -->
-		<aside id="top-announcement-ticker" class="w-full bg-[#020617] border-b border-amber-500/30 text-white text-xs relative z-[60] shadow-md selection:bg-amber-500 selection:text-black">
-			<div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 sm:gap-6">
-				<!-- Left Badge: Blinking Community Badge -->
-				<div class="flex items-center gap-2 shrink-0">
-					<a href="/support" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:text-white font-black text-[10px] sm:text-xs tracking-wider uppercase transition-colors">
-						<span class="relative flex h-2 w-2">
-							<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-							<span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
-						</span>
-						<span>☕ 100% AD-FREE &amp; PRIVATE</span>
-					</a>
-				</div>
-
-				<!-- Center Marquee Ticker Track (Continuous 60FPS Hardware-Accelerated) -->
-				<div class="ticker-container overflow-hidden flex-1 relative py-0.5" title="Hover to pause ticker">
-					<div class="ticker-track text-slate-300 font-medium text-xs flex items-center gap-8">
-						<!-- Item 1 -->
-						<span class="inline-flex items-center gap-2">
-							<strong class="text-white font-extrabold">☕ 100% Free Community Mission:</strong>
-							<span class="text-amber-300 font-bold">650+ calculators run $0 ad-free • Supported purely by community tips</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-
-						<!-- Item 2 -->
-						<span class="inline-flex items-center gap-2">
-							<strong class="text-emerald-400 font-bold">🎁 Free Thank-You Gift:</strong>
-							<span>Tip whatever you want ($1+) &amp; unlock the complete $8 Master Wealth Vault 2026 free</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-
-						<!-- Item 3 -->
-						<span class="inline-flex items-center gap-2">
-							<span class="text-white font-bold">🛡️ Zero Bank Logins:</span>
-							<span>Your financial calculations stay 100% private in your browser</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-
-						<!-- Item 4 -->
-						<span class="inline-flex items-center gap-2">
-							<span class="text-white font-bold">⭐ Most People Tip $4:</span>
-							<span>Chipping in a coffee fuels server compute for 2,000+ daily visitors</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-
-						<!-- Item 5 -->
-						<span class="inline-flex items-center gap-2">
-							<span class="text-white font-bold">🔒 100% Safe One-Time Checkout:</span>
-							<span>Zero recurring fees • Instant 30-day money-back guarantee</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-
-						<!-- Duplicate loop for seamless infinite scroll -->
-						<span class="inline-flex items-center gap-2">
-							<strong class="text-white font-extrabold">☕ 100% Free Community Mission:</strong>
-							<span class="text-amber-300 font-bold">650+ calculators run $0 ad-free • Supported purely by community tips</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-
-						<span class="inline-flex items-center gap-2">
-							<strong class="text-emerald-400 font-bold">🎁 Free Thank-You Gift:</strong>
-							<span>Tip whatever you want ($1+) &amp; unlock the complete $8 Master Wealth Vault 2026 free</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-
-						<span class="inline-flex items-center gap-2">
-							<span class="text-white font-bold">🛡️ Zero Bank Logins:</span>
-							<span>Your financial calculations stay 100% private in your browser</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-
-						<span class="inline-flex items-center gap-2">
-							<span class="text-white font-bold">⭐ Most People Tip $4:</span>
-							<span>Chipping in a coffee fuels server compute for 2,000+ daily visitors</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-
-						<span class="inline-flex items-center gap-2">
-							<span class="text-white font-bold">🔒 100% Safe One-Time Checkout:</span>
-							<span>Zero recurring fees • Instant 30-day money-back guarantee</span>
-						</span>
-						<span class="text-amber-500 font-black">•</span>
-					</div>
-				</div>
-
-				<!-- Right Action Buttons (High CTR) -->
-				<div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-					<a 
-						href="/support" 
-						class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-white transition-colors"
-					>
-						<span>Developer's Mission</span>
-					</a>
-					<a 
-						href="/support" 
-						class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 active:scale-95 text-slate-950 font-black text-xs transition-all shadow-sm flex items-center gap-1 group cursor-pointer"
-					>
-						<span>☕ Tip Jar ($1+)</span>
-						<span class="group-hover:translate-x-0.5 transition-transform">➔</span>
-					</a>
-				</div>
-			</div>
-		</aside>
-
 		<!-- Dynamic Ambient Glow -->
 		<div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none" aria-hidden="true">
 			<div class="absolute -top-[30%] left-[25%] w-[50%] h-[50%] rounded-full bg-emerald-500/5 dark:bg-emerald-950/20 blur-[160px]"></div>
@@ -317,7 +196,7 @@ const breadcrumbSchema = {
 		<header class="w-full border-b border-slate-200 dark:border-slate-800/60 backdrop-blur-xl bg-white/80 dark:bg-[#060a12]/85 sticky top-0 z-50 transition-colors duration-300">
 			<div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
 				<!-- Brand Logo -->
-				<a href="/" class="flex items-center gap-3.5 group" aria-label="NetWorth. Homepage">
+				<a href="/" class="flex items-center gap-3.5 group">
 					<div class="w-9 h-9 relative flex items-center justify-center transition-transform group-hover:scale-105">
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-full h-full" fill="none" aria-hidden="true">
 							<path d="M16 3L27 9.35V22.65L16 29L5 22.65V9.35L16 3Z" class="fill-slate-100 dark:fill-[#0b1324] stroke-slate-300 dark:stroke-[#1e293b]" stroke-width="1.5"/>
@@ -394,9 +273,9 @@ const breadcrumbSchema = {
 								<a href="/net-worth-percentile" class="block px-4 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg mx-1">🏆 Wealth Percentile Ranking</a>
 								<a href="/median-vs-average-net-worth" class="block px-4 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg mx-1">⚖️ Median vs Average Explained</a>
 								<div class="h-px bg-slate-100 dark:bg-slate-800 mx-3 my-1"></div>
-								<a href="/net-worth-by-age-30" class="block px-4 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg mx-1">📅 Net Worth at Age 30</a>
-								<a href="/net-worth-by-age-40" class="block px-4 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg mx-1">📅 Net Worth at Age 40</a>
-								<a href="/net-worth-by-age-50" class="block px-4 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg mx-1">📅 Net Worth at Age 50</a>
+								<a href="/net-worth-at-30" class="block px-4 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg mx-1">📅 Net Worth at Age 30</a>
+								<a href="/net-worth-at-40" class="block px-4 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg mx-1">📅 Net Worth at Age 40</a>
+								<a href="/net-worth-at-50" class="block px-4 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg mx-1">📅 Net Worth at Age 50</a>
 								<div class="h-px bg-slate-100 dark:bg-slate-800 mx-3 my-1"></div>
 								<a href="/about" class="block px-4 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg mx-1">🛡️ Data Methodology</a>
 							</div>
@@ -470,47 +349,14 @@ const breadcrumbSchema = {
 			</div>
 		</header>
 		
-		<!-- High-Visibility Solo Developer Support Alert Banner (Visible on Every Page) -->
-		<aside id="solo-dev-alert-banner" class="w-full bg-gradient-to-r from-amber-500/10 via-amber-500/20 to-amber-500/10 border-b border-amber-500/30 py-2.5 px-4 text-center">
-			<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
-				<div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap text-left">
-					<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-extrabold text-[11px] uppercase tracking-wider shrink-0">
-						<span>⚠️</span>
-						<span>100% Free &amp; Ad-Free</span>
-					</span>
-					<span class="text-slate-800 dark:text-slate-200 font-medium">
-						Built by a solo developer paying server costs out of pocket. We rely purely on your tips to stay online.
-					</span>
-				</div>
-				<div class="flex items-center gap-2 shrink-0">
-					<a 
-						href="https://buymeacoffee.com/yashjha" 
-						target="_blank" 
-						rel="noopener noreferrer" 
-						class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition-transform active:scale-95 shadow-sm flex items-center gap-1.5"
-					>
-						<span>☕ Tip the Solo Dev ($1+)</span>
-						<span>➔</span>
-					</a>
-				</div>
-			</div>
-		</aside>
-
 		<!-- Main Content Slot -->
 		<div class="flex-grow">
 			<slot />
 
-			<!-- Global Community Tip Jar Section (Visible on Inner Content / State / Milestone Pages) -->
-			{!cleanPath.includes('support') && cleanPath !== '' && !cleanPath.includes('net-worth-by-age-usa') && !cleanPath.includes('net-worth-by-age-india') && (
-				<section class="max-w-4xl mx-auto px-4 sm:px-6 my-12 sm:my-16" id="community-tip-jar-section" aria-label="Support the Independent Developer">
-					<TipJarCard />
-				</section>
-			)}
-
 			<!-- Global Post-Content Master Vault Launchpad (All Pages Except Dedicated Tracker Template Page) -->
-			{!cleanPath.includes('tracker-template') && (
-				<section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24 mb-4" aria-label="Master Wealth Vault Launch Offer">
-					<ProductCard headline="Automate Your Net Worth & 50/30/20 Budget: The $3 Master Vault" />
+			{!noindex && !cleanPath.includes('tracker-template') && (
+				<section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-20 mb-4" aria-label="Master Wealth Vault">
+					<ProductCard headline="Track Your Net Worth & 50/30/20 Budget in One Spreadsheet" />
 				</section>
 			)}
 		</div>
@@ -603,24 +449,15 @@ const breadcrumbSchema = {
 							<li><a href="/contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact Us</a></li>
 						</ul>
 					</div>
-				<!-- Community Support Mission Callout -->
-				<div class="rounded-2xl border border-amber-500/20 bg-amber-500/5 dark:bg-amber-950/20 p-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-					<div class="space-y-0.5">
-						<p class="text-xs font-bold text-slate-900 dark:text-white flex items-center justify-center sm:justify-start gap-1.5">
-							<span>☕ Fuel Our 100% Free &amp; Ad-Free Mission</span>
-						</p>
-						<p class="text-[11px] text-slate-600 dark:text-slate-400">
-							We make $0 from ads or bank referrals. Every community tip on Buy Me a Coffee funds server compute and unlocks the free Master Wealth Vault!
-						</p>
-					</div>
-					<a 
-						href="https://buymeacoffee.com/yashjha" 
-						target="_blank" 
-						rel="noopener noreferrer" 
-						class="shrink-0 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs transition-all shadow-sm flex items-center gap-1.5"
-					>
-						<span>☕ Support the Developer ($1+)</span>
-						<span>➔</span>
+				</div>
+
+				<!-- Clean, Unobtrusive Support Link -->
+				<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+					<p class="text-xs text-slate-600 dark:text-slate-400">
+						Free, private, and ad-free. If these calculators helped, optional community tips help cover hosting.
+					</p>
+					<a href="/support" class="shrink-0 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
+						Support This Project →
 					</a>
 				</div>
 
@@ -656,9 +493,6 @@ const breadcrumbSchema = {
 				});
 			});
 		</script>
-
-		<!-- Persistent Subtle High-Converting Floating Tip Jar Pill -->
-		<FloatingTipPill />
 	</body>
 </html>
 

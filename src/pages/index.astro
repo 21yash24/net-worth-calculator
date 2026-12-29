@@ -8,7 +8,6 @@ import FeaturedToolsHub from '../components/FeaturedToolsHub.astro';
 import TrustBadge from '../components/TrustBadge.astro';
 import AuthorBio from '../components/AuthorBio.astro';
 import ProductCard from '../components/ProductCard.astro';
-import TipJarCard from '../components/TipJarCard.astro';
 
 const webAppSchema = {
   "@context": "https://schema.org",
@@ -248,9 +247,12 @@ const faqSchema = {
 					</div>
 				</div>
 
-				<!-- Radical Transparency Community Tip Jar (Directly Below Calculator Tool) -->
-				<div class="pt-2" id="main-tool-tip-jar">
-					<TipJarCard headline="Enjoyed your calculation? Chipping in keeps this tool free & ad-free for everyone." />
+				<!-- Subtle, Unobtrusive Support Link -->
+				<div class="pt-1 text-center">
+					<a href="/support" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+						<span>Free, private &amp; ad-free.</span>
+						<span class="underline underline-offset-2">Support this project →</span>
+					</a>
 				</div>
 
 				<!-- Age-Based Ideal Asset Allocation Benchmark Card -->
@@ -412,23 +414,7 @@ const faqSchema = {
 			</div>
 		</section>
 
-		<!-- Responsive Ad Unit Placement (Zero CLS Container for AdSense) -->
-		<div class="my-10 text-center" aria-label="Sponsored Partner Placement">
-			<div class="text-[10px] uppercase font-bold tracking-widest text-slate-400 dark:text-slate-500 mb-1.5">Sponsored Partner</div>
-			<div class="min-h-[100px] max-w-[728px] mx-auto bg-slate-100/60 dark:bg-slate-900/40 border border-dashed border-slate-300 dark:border-slate-800 rounded-2xl flex items-center justify-center p-2 overflow-hidden">
-				<ins class="adsbygoogle"
-				     style="display:block; width:100%;"
-				     data-ad-client="ca-pub-9007237469731115"
-				     data-ad-slot="auto"
-				     data-ad-format="auto"
-				     data-full-width-responsive="true"></ins>
-				<script is:inline>
-				     (adsbygoogle = window.adsbygoogle || []).push({});
-				</script>
-			</div>
-		</div>
-
-		<!-- Comprehensive Editorial Guide (1500+ Words for E-E-A-T & AdSense Compliance) -->
+		<!-- Comprehensive Editorial Guide -->
 		<article class="mt-8 space-y-12 text-slate-800 dark:text-slate-200 leading-relaxed max-w-4xl mx-auto border-t border-slate-200 dark:border-slate-800 pt-12">
 			
 			<!-- Section 1: Executive Overview -->

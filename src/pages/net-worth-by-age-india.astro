@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import WealthBooks from '../components/WealthBooks.astro';
-import TipJarCard from '../components/TipJarCard.astro';
 
 const webAppSchema = {
   "@context": "https://schema.org",
@@ -181,9 +180,12 @@ const faqSchema = {
 					</div>
 				</div>
 
-				<!-- Radical Transparency Community Tip Jar (Directly Below Calculator Tool) -->
-				<div class="pt-4" id="main-tool-tip-jar">
-					<TipJarCard headline="Enjoyed your India wealth calculation? Chipping in keeps this tool 100% free & ad-free." />
+				<!-- Subtle Support Link -->
+				<div class="pt-2 text-center">
+					<a href="/support" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
+						<span>Free, private &amp; ad-free.</span>
+						<span class="underline underline-offset-2">Support this project →</span>
+					</a>
 				</div>
 			</div>
 		</div>
