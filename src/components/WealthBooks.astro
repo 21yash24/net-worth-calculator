@@ -48,7 +48,7 @@ const usBooks: Book[] = [
     title: "The Psychology of Money",
     author: "Morgan Housel",
     badge: "Most Recommended",
-    badgeColor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
+    badgeColor: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/30",
     description: "Timeless lessons on wealth, greed, and happiness. Explores why your financial behavior matters far more than raw IQ.",
     searchQuery: "the+psychology+of+money+morgan+housel",
     rating: "4.7",
@@ -64,7 +64,7 @@ const usBooks: Book[] = [
     title: "The Simple Path to Wealth",
     author: "JL Collins",
     badge: "Index Investing",
-    badgeColor: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30",
+    badgeColor: "bg-blue-500/10 text-blue-800 dark:text-blue-300 border-blue-500/30",
     description: "The definitive roadmap to financial independence through broad-market VTSAX index funds and simple, low-stress money management.",
     searchQuery: "the+simple+path+to+wealth+jl+collins",
     rating: "4.8",
@@ -80,7 +80,7 @@ const usBooks: Book[] = [
     title: "The Millionaire Next Door",
     author: "Thomas J. Stanley, Ph.D.",
     badge: "Wealth Accumulation",
-    badgeColor: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30",
+    badgeColor: "bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/30",
     description: "The landmark study uncovering how real everyday millionaires accumulate net worth through high savings rates and discipline.",
     searchQuery: "the+millionaire+next+door+thomas+stanley",
     rating: "4.6",
@@ -96,7 +96,7 @@ const usBooks: Book[] = [
     title: "I Will Teach You to Be Rich",
     author: "Ramit Sethi",
     badge: "Budget Automation",
-    badgeColor: "bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border-yellow-500/30",
+    badgeColor: "bg-yellow-500/15 text-amber-900 dark:text-yellow-300 border-yellow-600/30",
     description: "A no-guilt 6-week program to automate your personal finances, negotiate bills, eliminate debt, and build conscious spending.",
     searchQuery: "i+will+teach+you+to+be+rich+ramit+sethi",
     rating: "4.7",
@@ -131,7 +131,7 @@ const indiaBooks: Book[] = [
     title: "The Psychology of Money",
     author: "Morgan Housel",
     badge: "Most Recommended",
-    badgeColor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
+    badgeColor: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/30",
     description: "Timeless lessons on wealth, greed, and happiness. Explores why your financial behavior matters far more than mathematical IQ.",
     searchQuery: "the+psychology+of+money+morgan+housel",
     rating: "4.7",
@@ -183,7 +183,7 @@ const books = isIndia ? indiaBooks : usBooks;
 <section class="mt-10 pt-8 border-t border-slate-200 dark:border-slate-800/80 space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
     <div>
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-semibold mb-2">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-semibold mb-2">
         <span>📚</span>
         <span>Essential Financial Literacy</span>
       </div>
@@ -212,7 +212,6 @@ const books = isIndia ? indiaBooks : usBooks;
               target="_blank"
               rel="nofollow sponsored noopener"
               class="block relative w-24 h-36 rounded-r-lg rounded-l-sm shadow-lg overflow-hidden border border-slate-700/30 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-1"
-              aria-label={`Buy ${book.title} on Amazon`}
             >
               <!-- 3D Spine effect shadow on left edge -->
               <div class="absolute left-0 top-0 bottom-0 w-2.5 bg-gradient-to-r from-black/50 via-white/10 to-transparent z-20"></div>
@@ -221,19 +220,19 @@ const books = isIndia ? indiaBooks : usBooks;
               <div class={`w-full h-full ${book.coverBg} p-2 flex flex-col justify-between text-left relative z-10 border-l border-white/20`}>
                 <div class="space-y-1">
                   <div class="text-base leading-none">{book.icon}</div>
-                  <div class="text-[9px] font-mono tracking-widest uppercase opacity-70 leading-none">Bestseller</div>
+                  <div class="text-[9px] font-mono tracking-widest uppercase text-white/75 leading-none">Bestseller</div>
                 </div>
 
                 <div class="space-y-0.5">
-                  <h5 class={`text-[10px] font-extrabold ${book.coverTextColor} leading-tight line-clamp-3`}>
+                  <div class={`text-[10px] font-extrabold ${book.coverTextColor} leading-tight line-clamp-3`}>
                     {book.title}
-                  </h5>
+                  </div>
                   <p class={`text-[8px] font-medium ${book.authorColor} truncate opacity-90`}>
                     {book.author}
                   </p>
                 </div>
 
-                <div class="flex items-center justify-between text-[8px] opacity-75 pt-1 border-t border-white/10">
+                <div class="flex items-center justify-between text-[8px] text-white/80 pt-1 border-t border-white/10">
                   <span class="font-bold">{isIndia ? "Amazon.in" : "Amazon"}</span>
                   <span>★ {book.rating}</span>
                 </div>
